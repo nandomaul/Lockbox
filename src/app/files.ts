@@ -82,19 +82,47 @@ export async function readExperienceFile(file: File): Promise<Experience> {
   return experience;
 }
 
-/** Downloads the draft as a portable `.lockbox` file. */
-export async function downloadExperience(draft: Experience): Promise<void> {
+/** The draft as a portable `.lockbox` file with its image embedded. */
+export async function experienceFile(draft: Experience): Promise<File> {
   const portable: Experience = { ...draft, image: await toEmbeddedImage(draft.image) };
   const text = serializeExperience(portable);
   if (text.length > MAX_FILE_BYTES) throw new ExperienceError("This mystery is too large to export. Try a smaller photo.");
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  return new File([text], exportFileName(draft.title), { type: "application/json" });
+}
+
+/** Downloads the draft as a portable `.lockbox` file. */
+export async function downloadExperience(draft: Experience): Promise<void> {
+  const file = await experienceFile(draft);
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = exportFileName(draft.title);
+  link.download = file.name;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+/** True when the browser can hand a file to the system share sheet (most phones). */
+export function canShareFiles(): boolean {
+  try {
+    const probe = new File(["{}"], "probe.lockbox", { type: "application/json" });
+    return typeof navigator.share === "function" && Boolean(navigator.canShare?.({ files: [probe] }));
+  } catch {
+    return false;
+  }
+}
+
+/** Opens the system share sheet with the `.lockbox` file. Returns false when the user cancels. */
+export async function shareExperience(draft: Experience): Promise<boolean> {
+  const file = await experienceFile(draft);
+  try {
+    await navigator.share({ files: [file], title: draft.title, text: "Open this file at LOCKBOX to play my mystery." });
+    return true;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return false;
+    throw new ExperienceError("Sharing is not available here. Use Export and send the file instead.");
+  }
 }
 
 /** Restores an autosaved draft, tolerating anything unreadable. */
