@@ -1,6 +1,7 @@
 import { isPlaced, isPosition } from "./geometry";
 import { interactionProblem, interactionSettings } from "./interactions";
-import type { Clue, Experience } from "./types";
+import { ASSET_IDS } from "./library";
+import type { Clue, Experience, Prop } from "./types";
 
 export const MAX_CLUES = 6;
 export const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
@@ -27,7 +28,41 @@ export interface ParseOptions {
   allowDraft?: boolean;
   /** App-served plate URLs that may stand in for an embedded image (never remote URLs). */
   allowedImageUrls?: readonly string[];
+  /** Library asset ids a version 2 prop may use. */
+  knownAssets?: readonly string[];
 }
+
+export const MIN_PROP_SCALE = 0.02;
+export const MAX_PROP_SCALE = 1;
+export const MAX_LAYER = 99;
+
+/** Validates a version 2 prop. Throws ExperienceError. */
+function parseProp(value: unknown, knownAssets: readonly string[]): Prop {
+  const prop = value as Record<string, unknown> | null;
+  if (!prop || typeof prop !== "object" || typeof prop.asset !== "string" || !knownAssets.includes(prop.asset)) {
+    throw new ExperienceError("This mystery uses an object that is not in the LOCKBOX library.");
+  }
+  const number = (key: string, min: number, max: number): number => {
+    const raw = prop[key];
+    if (typeof raw !== "number" || !Number.isFinite(raw) || raw < min || raw > max) {
+      throw new ExperienceError("This mystery has an object with an invalid size, angle or layer.");
+    }
+    return raw;
+  };
+  const layer = number("layer", 0, MAX_LAYER);
+  if (!Number.isInteger(layer)) throw new ExperienceError("This mystery has an object with an invalid size, angle or layer.");
+  return {
+    asset: prop.asset,
+    scale: number("scale", MIN_PROP_SCALE, MAX_PROP_SCALE),
+    rotation: number("rotation", -180, 180),
+    layer,
+    visibility: prop.visibility === "lens" ? "lens" : "always"
+  };
+}
+
+/** Lowest schema version that can represent the experience, so plain hotspot files stay version 1. */
+export const fileVersion = (experience: Pick<Experience, "clues">): 1 | 2 =>
+  experience.clues.some(clue => clue.prop || clue.interaction?.animation === "asset") ? 2 : 1;
 
 const isText = (value: unknown, maxLength: number): value is string =>
   typeof value === "string" && value.length <= maxLength;
@@ -37,10 +72,10 @@ const isText = (value: unknown, maxLength: number): value is string =>
  * Throws ExperienceError; never returns partially valid data.
  */
 export function parseExperience(value: unknown, options: ParseOptions = {}): Experience {
-  const { allowDraft = false, allowedImageUrls = [] } = options;
+  const { allowDraft = false, allowedImageUrls = [], knownAssets = ASSET_IDS } = options;
   const record = value as Record<string, unknown> | null;
   if (
-    !record || typeof record !== "object" || record.version !== 1 ||
+    !record || typeof record !== "object" || (record.version !== 1 && record.version !== 2) ||
     !isText(record.title, 70) || !isText(record.opening, 180) || !isText(record.reward, 650) ||
     !Array.isArray(record.clues) || record.clues.length > MAX_CLUES
   ) {
@@ -68,28 +103,39 @@ export function parseExperience(value: unknown, options: ParseOptions = {}): Exp
       throw new ExperienceError("One of the clues is incomplete.");
     }
     ids.add(clue.id as string);
-    return {
+    const interaction = interactionSettings(clue.interaction);
+    const prop = record.version === 2 && clue.prop !== undefined ? parseProp(clue.prop, knownAssets) : undefined;
+    // Object animations need artwork; version 1 files never have any.
+    if (interaction.animation === "asset" && !prop) interaction.animation = "auto";
+    const parsed: Clue = {
       id: clue.id as string,
       x: clue.x as number | null,
       y: clue.y as number | null,
       title: clue.title as string,
       text: clue.text as string,
       digit: clue.digit as string,
-      interaction: interactionSettings(clue.interaction)
+      interaction
     };
+    if (prop) parsed.prop = prop;
+    return parsed;
   });
   const issue = !allowDraft && interactionProblem(clues);
   if (issue) throw new ExperienceError(issue);
-  return { version: 1, title: record.title, opening: record.opening, reward: record.reward, image: image as string, clues };
+  const experience: Experience = { version: 1, title: record.title, opening: record.opening, reward: record.reward, image: image as string, clues };
+  experience.version = fileVersion(experience);
+  return experience;
 }
 
 /** Message explaining why a draft cannot be previewed or exported, or "" when ready. */
 export function draftProblem(draft: Experience): string {
-  if (!draft.title.trim() || !draft.reward.trim()) return "Add a mystery title and a final letter before using Preview or Export.";
-  if (!draft.clues.length) return "Add at least one clue before using Preview or Export.";
+  // Broken conditions come first: the creator just made them and needs to see why.
+  const conditions = interactionProblem(draft.clues);
+  if (conditions) return conditions;
+  if (!draft.clues.length) return "Add at least one object before using Preview or Export.";
   if (draft.clues.some(clue => !isPlaced(clue))) return "Place each clue on the photo to enable Preview and Export.";
   if (draft.clues.some(clue => !clue.title.trim() || !/^[0-9]$/.test(clue.digit))) return "Give every clue a title and a lock digit.";
-  return interactionProblem(draft.clues);
+  if (!draft.title.trim() || !draft.reward.trim()) return "Add a mystery title and a final letter before using Preview or Export.";
+  return "";
 }
 
 export function exportFileName(title: string): string {
@@ -97,4 +143,6 @@ export function exportFileName(title: string): string {
   return slug + FILE_EXTENSION;
 }
 
-export const serializeExperience = (experience: Experience): string => JSON.stringify(experience);
+/** Writes the file with the lowest version that holds its content. */
+export const serializeExperience = (experience: Experience): string =>
+  JSON.stringify({ ...experience, version: fileVersion(experience) });
