@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Visual fidelity reminder",
+      "description": "Reminds the agent that styles and markup must match the approved prototype.",
+      "trigger": "PostFileSave",
+      "matcher": "src/(styles|ui)/.*",
+      "action": { "type": "agent", "prompt": "You edited approved styling or markup. Compare the change against reference/LOCKBOX.html and docs/asset-pack/ANIMATION-SPEC.md, keep reduced-motion states, and do not change copy or layout without the product owner's approval." }
+    }
+  ]
+}

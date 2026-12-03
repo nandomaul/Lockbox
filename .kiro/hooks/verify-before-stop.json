@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Type check before finishing a turn",
+      "description": "Keeps the agent working if TypeScript reports errors when it tries to end a turn.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "npx tsc --noEmit >/tmp/lockbox-tsc.log 2>&1 || { tail -20 /tmp/lockbox-tsc.log >&2; exit 1; }" }
+    }
+  ]
+}

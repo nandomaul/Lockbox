@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run domain tests after editing game rules",
+      "description": "Re-runs the unit and property-based tests whenever a file in src/domain is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "src/domain/.*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest --run src/domain 2>&1 | tail -15" }
+    }
+  ]
+}

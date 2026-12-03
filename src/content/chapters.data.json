@@ -1,0 +1,287 @@
+{
+ "chapters": [
+  {
+   "roomRatio": 1.7768331562167907,
+   "boxArt": {
+    "closed": [
+     [
+      853,
+      376
+     ],
+     [
+      1568,
+      385
+     ],
+     [
+      1508,
+      445
+     ],
+     [
+      723,
+      436
+     ]
+    ],
+    "edge": [
+     [
+      853,
+      376
+     ],
+     [
+      1568,
+      385
+     ],
+     [
+      1520,
+      384.4
+     ],
+     [
+      791,
+      375.2
+     ]
+    ],
+    "open": [
+     [
+      853,
+      376
+     ],
+     [
+      1568,
+      385
+     ],
+     [
+      1540,
+      200
+     ],
+     [
+      801,
+      196
+     ]
+    ]
+   },
+   "bookArt": {
+    "closed": [
+     [
+      591,
+      646
+     ],
+     [
+      846,
+      627
+     ],
+     [
+      984,
+      715
+     ],
+     [
+      650,
+      745
+     ]
+    ],
+    "edge": [
+     [
+      591,
+      646
+     ],
+     [
+      527,
+      538.6
+     ],
+     [
+      583,
+      632.6
+     ],
+     [
+      650,
+      745
+     ]
+    ],
+    "open": [
+     [
+      591,
+      646
+     ],
+     [
+      427,
+      663
+     ],
+     [
+      433,
+      769
+     ],
+     [
+      650,
+      745
+     ]
+    ]
+   },
+   "demo": {
+    "title": "The Forgotten Room",
+    "opening": "A letter was never delivered. Inspect the three objects to open it.",
+    "reward": "Some things are worth finding again.\n\nIf you want to know where I went, look in the archive. Start with the drawer I left open. — Mira",
+    "clues": [
+     {
+      "id": "clock",
+      "x": 0.249,
+      "y": 0.265,
+      "title": "The stopped clock",
+      "text": "A small mark survives beneath the glass. Take this as the first digit.",
+      "digit": "7"
+     },
+     {
+      "id": "book",
+      "x": 0.465,
+      "y": 0.748,
+      "title": "The green notebook",
+      "text": "A folded corner marks the archivist’s last entry. Its number comes second.",
+      "digit": "3"
+     },
+     {
+      "id": "frame",
+      "x": 0.745,
+      "y": 0.604,
+      "title": "The framed photograph",
+      "text": "On the brass frame, a final number points the letter home.",
+      "digit": "1"
+     }
+    ]
+   },
+   "sampleGuide": {
+    "heading": "The mystery",
+    "instruction": "Click the clock, book, or photograph to collect a clue.",
+    "rewardHeading": "Mira’s first letter",
+    "shortNames": {
+     "clock": "Clock",
+     "book": "Notebook",
+     "frame": "Photo"
+    }
+   },
+   "id": "forgotten-room",
+   "chapterNumber": 1,
+   "theme": "",
+   "entryTitle": [
+    "The Forgotten",
+    "Room."
+   ],
+   "art": {
+    "cover": "chapter-01/forgotten_room_entrance.webp",
+    "room": "chapter-01/forgotten_room_room.webp",
+    "colorPrint": "chapter-01/photograph/photograph_color_source.webp",
+    "boxBack": "chapter-01/lockbox/lockbox_moving_texture.webp",
+    "boxWell": "chapter-01/lockbox/lockbox_interior_texture.webp",
+    "bookBack": "chapter-01/book/book_moving_texture.webp",
+    "bookPage": "chapter-01/book/book_interior_texture.webp"
+   }
+  },
+  {
+   "roomRatio": 1.7768331562167907,
+   "demo": {
+    "title": "The Lost Archive",
+    "opening": "Find one digit in the drawer, beneath the magnifier, and on the floor plan.",
+    "reward": "I left a room off the plans so you would have somewhere to start. Take the passage below the archive. Listen for the clock that has stopped. — Mira",
+    "clues": [
+     {
+      "id": "drawer",
+      "x": 0.212,
+      "y": 0.53,
+      "title": "The catalog drawer",
+      "text": "Mira’s filing tab was left one slot out. Its number belongs in the first slot of the lock.",
+      "digit": "4"
+     },
+     {
+      "id": "lens",
+      "x": 0.488,
+      "y": 0.762,
+      "title": "The magnifier",
+      "text": "A tracing comes into focus through the glass. Read this number second.",
+      "digit": "8"
+     },
+     {
+      "id": "plan",
+      "x": 0.849,
+      "y": 0.431,
+      "title": "The floor plan",
+      "text": "The ink leads to an unnumbered room. The mark at the end is the last digit.",
+      "digit": "2"
+     }
+    ]
+   },
+   "sampleGuide": {
+    "heading": "Stage 2",
+    "instruction": "Use the Ghost Lens or select an object to inspect it.",
+    "rewardHeading": "Mira’s last letter",
+    "shortNames": {
+     "drawer": "Drawer",
+     "lens": "Lens",
+     "plan": "Plan"
+    }
+   },
+   "id": "lost-archive",
+   "chapterNumber": 2,
+   "theme": "archive-edition",
+   "entryTitle": [
+    "The Lost",
+    "Archive."
+   ],
+   "art": {
+    "cover": "chapter-02/lost_archive_entrance.webp",
+    "room": "chapter-02/lost_archive_room.webp"
+   }
+  },
+  {
+   "roomRatio": 1.7768331562167907,
+   "demo": {
+    "title": "The Last Hour",
+    "opening": "A stopped clock, an old telescope, and a star chart hold three digits.",
+    "reward": "I stopped the clock because I wanted one more hour here. I thought I could keep it if I kept the room dark. If you found this, let the clock run. The next dawn is yours. — Mira",
+    "clues": [
+     {
+      "id": "clock",
+      "x": 0.181,
+      "y": 0.465,
+      "title": "The stopped clock",
+      "text": "When the clock runs backward, its face remembers the first digit.",
+      "digit": "6"
+     },
+     {
+      "id": "scope",
+      "x": 0.454,
+      "y": 0.539,
+      "title": "The brass telescope",
+      "text": "The lens catches a single point of light. Its number comes second.",
+      "digit": "1"
+     },
+     {
+      "id": "chart",
+      "x": 0.813,
+      "y": 0.514,
+      "title": "The star chart",
+      "text": "Mira traced a route across the stars. The mark where it ends is the final digit.",
+      "digit": "9"
+     }
+    ]
+   },
+   "sampleGuide": {
+    "heading": "Stage 3",
+    "objective": "Rewind the stopped clock to recover the observatory’s last hour.",
+    "instruction": "Select the clock on the left.",
+    "rewardHeading": "Mira’s final entry",
+    "shortNames": {
+     "clock": "Clock",
+     "scope": "Scope",
+     "chart": "Chart"
+    }
+   },
+   "id": "last-hour",
+   "chapterNumber": 3,
+   "theme": "observatory-edition",
+   "entryTitle": [
+    "The Last",
+    "Hour."
+   ],
+   "art": {
+    "cover": "chapter-03/observatory_entrance.webp",
+    "room": "chapter-03/observatory_room.webp"
+   }
+  }
+ ]
+}

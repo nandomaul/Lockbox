@@ -1,0 +1,5357 @@
+{
+  "schemaVersion": 1,
+  "project": "LOCKBOX",
+  "source": {
+    "file": "LOCKBOX.html",
+    "sha256": "5a9f29857ea817aa0e31687a8ba67784e304515bd87ad37303290d23eec75e5c"
+  },
+  "coordinateSpace": {
+    "kind": "approved_scene_pixels",
+    "origin": "top_left",
+    "width": 1672,
+    "height": 941,
+    "rectFormat": "[left, top, width, height]",
+    "coordinatesNormalizedBy": [
+      1672,
+      941
+    ],
+    "assetLocalPivots": "Pixels in the unchanged cropped frame. Use the two endpoints for a projected hinge."
+  },
+  "hotspots": [
+    {
+      "chapter": 1,
+      "sceneId": "forgotten-room",
+      "objects": [
+        {
+          "id": "clock",
+          "positionNormalized": [
+            0.249,
+            0.265
+          ]
+        },
+        {
+          "id": "book",
+          "positionNormalized": [
+            0.465,
+            0.748
+          ]
+        },
+        {
+          "id": "frame",
+          "positionNormalized": [
+            0.745,
+            0.604
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sceneId": "lost-archive",
+      "objects": [
+        {
+          "id": "drawer",
+          "positionNormalized": [
+            0.212,
+            0.53
+          ]
+        },
+        {
+          "id": "lens",
+          "positionNormalized": [
+            0.488,
+            0.762
+          ]
+        },
+        {
+          "id": "plan",
+          "positionNormalized": [
+            0.849,
+            0.431
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sceneId": "last-hour",
+      "objects": [
+        {
+          "id": "clock",
+          "positionNormalized": [
+            0.181,
+            0.465
+          ]
+        },
+        {
+          "id": "scope",
+          "positionNormalized": [
+            0.454,
+            0.539
+          ]
+        },
+        {
+          "id": "chart",
+          "positionNormalized": [
+            0.813,
+            0.514
+          ]
+        }
+      ]
+    }
+  ],
+  "spriteSequences": [
+    {
+      "objectId": "lockbox",
+      "scene": "menu",
+      "sampleTimesMs": [
+        0,
+        95,
+        162,
+        229,
+        296,
+        363,
+        430,
+        497,
+        564,
+        631,
+        698,
+        765
+      ],
+      "openStartsMs": 95,
+      "motionDurationMs": 670,
+      "framePaths": [
+        "sprites/lockbox/frames/lockbox_open_001.webp",
+        "sprites/lockbox/frames/lockbox_open_002.webp",
+        "sprites/lockbox/frames/lockbox_open_003.webp",
+        "sprites/lockbox/frames/lockbox_open_004.webp",
+        "sprites/lockbox/frames/lockbox_open_005.webp",
+        "sprites/lockbox/frames/lockbox_open_006.webp",
+        "sprites/lockbox/frames/lockbox_open_007.webp",
+        "sprites/lockbox/frames/lockbox_open_008.webp",
+        "sprites/lockbox/frames/lockbox_open_009.webp",
+        "sprites/lockbox/frames/lockbox_open_010.webp",
+        "sprites/lockbox/frames/lockbox_open_011.webp",
+        "sprites/lockbox/frames/lockbox_open_012.webp"
+      ],
+      "sheetPath": "sprites/lockbox/lockbox_open_sheet.webp",
+      "previewPath": "asset-previews/lockbox_opening_preview.webp",
+      "frameSizePx": [
+        883,
+        569
+      ],
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "quadPx": {
+        "coveredSurface": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1508,
+            445
+          ],
+          [
+            723,
+            436
+          ]
+        ],
+        "movingEdge": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1520,
+            384.4
+          ],
+          [
+            791,
+            375.2
+          ]
+        ],
+        "movingOpen": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1540,
+            200
+          ],
+          [
+            801,
+            196
+          ]
+        ]
+      },
+      "lighting": {
+        "sourceTexture": "neutral",
+        "approvedBaseDim": [
+          0.78,
+          0.85
+        ],
+        "approvedMovingSurfaceDim": [
+          0.84,
+          0.88
+        ]
+      },
+      "use": "Use one full-frame object sprite at a time, or use the registered layers and one moving plane."
+    },
+    {
+      "objectId": "book",
+      "scene": "room",
+      "sampleTimesMs": [
+        0,
+        16,
+        100,
+        190,
+        290,
+        390,
+        490,
+        590
+      ],
+      "openStartsMs": 0,
+      "motionDurationMs": 590,
+      "framePaths": [
+        "sprites/book/frames/book_open_001.webp",
+        "sprites/book/frames/book_open_002.webp",
+        "sprites/book/frames/book_open_003.webp",
+        "sprites/book/frames/book_open_004.webp",
+        "sprites/book/frames/book_open_005.webp",
+        "sprites/book/frames/book_open_006.webp",
+        "sprites/book/frames/book_open_007.webp",
+        "sprites/book/frames/book_open_008.webp"
+      ],
+      "sheetPath": "sprites/book/book_open_sheet.webp",
+      "previewPath": "asset-previews/book_opening_preview.webp",
+      "frameSizePx": [
+        603,
+        285
+      ],
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "quadPx": {
+        "coveredSurface": [
+          [
+            591,
+            646
+          ],
+          [
+            846,
+            627
+          ],
+          [
+            984,
+            715
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "movingEdge": [
+          [
+            591,
+            646
+          ],
+          [
+            527,
+            538.6
+          ],
+          [
+            583,
+            632.6
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "movingOpen": [
+          [
+            591,
+            646
+          ],
+          [
+            427,
+            663
+          ],
+          [
+            433,
+            769
+          ],
+          [
+            650,
+            745
+          ]
+        ]
+      },
+      "lighting": {
+        "sourceTexture": "neutral",
+        "approvedBaseDim": [
+          0.65,
+          0.83
+        ],
+        "approvedMovingSurfaceDim": [
+          0.77,
+          0.82
+        ]
+      },
+      "use": "Use one full-frame object sprite at a time, or use the registered layers and one moving plane."
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "chapter-01.forgotten_room_entrance",
+      "path": "chapter-01/forgotten_room_entrance.webp",
+      "chapter": 1,
+      "associatedObject": "entrance",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "entrance",
+      "finalState": "entrance",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 123434,
+      "sha256": "7a00ae484a167586837714e51bfd5a266f6a8e33f362ded1a38d9523e6ed3351"
+    },
+    {
+      "assetId": "chapter-01.forgotten_room_room",
+      "path": "chapter-01/forgotten_room_room.webp",
+      "chapter": 1,
+      "associatedObject": "room",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "room",
+      "finalState": "room",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 182860,
+      "sha256": "2e87577bfeabc463ea8a7ab9bb4343a8c19eed0e704a02c6937ea706af13e9c0"
+    },
+    {
+      "assetId": "chapter-02.lost_archive_entrance",
+      "path": "chapter-02/lost_archive_entrance.webp",
+      "chapter": 2,
+      "associatedObject": "entrance",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "entrance",
+      "finalState": "entrance",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 164576,
+      "sha256": "46b31109ded17c0c69422018e83551e1f3180c8b7911e7f894f97edad43cbd00"
+    },
+    {
+      "assetId": "chapter-02.lost_archive_room",
+      "path": "chapter-02/lost_archive_room.webp",
+      "chapter": 2,
+      "associatedObject": "room",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "room",
+      "finalState": "room",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 183006,
+      "sha256": "0ea0b784fb4fb88f24bf666504520eeaa985d0eea62dbec183704e967c06eb18"
+    },
+    {
+      "assetId": "chapter-03.observatory_entrance",
+      "path": "chapter-03/observatory_entrance.webp",
+      "chapter": 3,
+      "associatedObject": "entrance",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "entrance",
+      "finalState": "entrance",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 186906,
+      "sha256": "f37a0a75f1071655327641f988e1abfdd1c2d8994ff4c6cf97d9e109f402dc3d"
+    },
+    {
+      "assetId": "chapter-03.observatory_room",
+      "path": "chapter-03/observatory_room.webp",
+      "chapter": 3,
+      "associatedObject": "room",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "room",
+      "finalState": "room",
+      "triggerCondition": "Display the approved scene.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 198944,
+      "sha256": "a5714ab6e871ea3cd60cd522631f6e3d1b16e5b710895e8cd349255da31096f7"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_closed",
+      "path": "chapter-01/lockbox/lockbox_closed.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "closed",
+      "finalState": "closed",
+      "triggerCondition": "Compose the registered entrance chest.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 334960,
+      "sha256": "737c0f960cd81c70ee05c3552a398047d408790b869bea74f718cf8ab2539f8d"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_fixed_body",
+      "path": "chapter-01/lockbox/lockbox_fixed_body.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "support",
+      "finalState": "support",
+      "triggerCondition": "Compose the registered entrance chest.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 289540,
+      "sha256": "3f8f3478b48f08cd364888da39207cdfed656ac62705ca1140d489fa25f9fc04"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_inner_surface",
+      "path": "chapter-01/lockbox/lockbox_inner_surface.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "open",
+      "finalState": "open",
+      "triggerCondition": "Compose the registered entrance chest.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 20,
+      "playback": "static",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 58416,
+      "sha256": "2bc69a28125587e79547bef7766b992dd94a8c5b17bd3fb7103e9c4ada49aacd"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_moving_surface_open",
+      "path": "chapter-01/lockbox/lockbox_moving_surface_open.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "open",
+      "finalState": "open",
+      "triggerCondition": "Compose the registered entrance chest.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 30,
+      "playback": "static",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 148146,
+      "sha256": "a909e98aa6d74fa75d8a54514a9b9171d76795b53b4544bacd2030cc440a18ea"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_moving_texture",
+      "path": "chapter-01/lockbox/lockbox_moving_texture.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 870,
+        "height": 340
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "layered",
+      "initialState": "edge_pose",
+      "finalState": "open",
+      "triggerCondition": "Project the texture on the moving quadrilateral.",
+      "suggestedDurationMs": 670,
+      "reducedMotionFallback": "open_geometry",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "geometry": {
+        "edgeQuadPx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1520,
+            384.4
+          ],
+          [
+            791,
+            375.2
+          ]
+        ],
+        "openQuadPx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1540,
+            200
+          ],
+          [
+            801,
+            196
+          ]
+        ],
+        "basis": "approved_scene_pixels"
+      },
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 37048,
+      "sha256": "f27b4df9ffaa5e55f861fbf1d06cad9191e752a00fbc061ef22fa37f5368671b"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_interior_texture",
+      "path": "chapter-01/lockbox/lockbox_interior_texture.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 870,
+        "height": 195
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "layered",
+      "initialState": "folded",
+      "finalState": "open",
+      "triggerCondition": "Project the interior at the removed cover.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "interior_visible",
+      "layerOrder": 20,
+      "playback": "one_shot",
+      "geometry": {
+        "quadPx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ],
+          [
+            1508,
+            445
+          ],
+          [
+            723,
+            436
+          ]
+        ],
+        "basis": "approved_scene_pixels"
+      },
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 17684,
+      "sha256": "7c50c6d8adf6d099a5b857cedb53a5465919d662e8965ae8f0a160609fc83ef8"
+    },
+    {
+      "assetId": "chapter-01.lockbox.lockbox_replacement_mask",
+      "path": "chapter-01/lockbox/lockbox_replacement_mask.svg",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Cut the photographed cover as opening begins. White marks the replaced area.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 153,
+      "sha256": "e33d9bdbcb4909274dd057282e676594113e9a9e121452f1612895ae284b1b47"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_001",
+      "path": "sprites/lockbox/frames/lockbox_open_001.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 0,
+      "frameIndex": 1,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 334960,
+      "sha256": "737c0f960cd81c70ee05c3552a398047d408790b869bea74f718cf8ab2539f8d"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_002",
+      "path": "sprites/lockbox/frames/lockbox_open_002.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 95,
+      "frameIndex": 2,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 342036,
+      "sha256": "36473d83122f6eb3557d591123fcda66163e7adada65fa139ca1bbcb9568dd2c"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_003",
+      "path": "sprites/lockbox/frames/lockbox_open_003.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 162,
+      "frameIndex": 3,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 348980,
+      "sha256": "ae8a815411da1550cf1b706e8ad9e2fe861c979e1e5b276aa44c5531d0f62d02"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_004",
+      "path": "sprites/lockbox/frames/lockbox_open_004.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 229,
+      "frameIndex": 4,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 359938,
+      "sha256": "a2ddc03a956ab9a91adb29f9093ebb3c2fbca5618c171bcc52e6588566366500"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_005",
+      "path": "sprites/lockbox/frames/lockbox_open_005.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 296,
+      "frameIndex": 5,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 376724,
+      "sha256": "3f4e085ee1ab6a6d8475187b75ea4abc75527a8ec70bd660443f99231c6e8a8e"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_006",
+      "path": "sprites/lockbox/frames/lockbox_open_006.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 363,
+      "frameIndex": 6,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 396132,
+      "sha256": "d0559538ffdec69ca9ac6c588adec7701921ba9e585bd9038416222fc8050006"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_007",
+      "path": "sprites/lockbox/frames/lockbox_open_007.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 430,
+      "frameIndex": 7,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 417942,
+      "sha256": "6e6d5697b574beaff17d21133aafe9e3f069099cce4cbe8874c00d0565124277"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_008",
+      "path": "sprites/lockbox/frames/lockbox_open_008.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 497,
+      "frameIndex": 8,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 439410,
+      "sha256": "2a984a1b0f55e76c05496011838cfe0822d12e17d21d1bb7732243b397b3d03a"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_009",
+      "path": "sprites/lockbox/frames/lockbox_open_009.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 564,
+      "frameIndex": 9,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 458124,
+      "sha256": "b76263809b7102f792dbb732e8b8d7adeae4c37464716e4eddf70c082a3db174"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_010",
+      "path": "sprites/lockbox/frames/lockbox_open_010.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 631,
+      "frameIndex": 10,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 474346,
+      "sha256": "8d5fb6ae23b1fd66683d2c7559f9bb3578c208e228c0bfba70c930c804eaa901"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_011",
+      "path": "sprites/lockbox/frames/lockbox_open_011.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 698,
+      "frameIndex": 11,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 484408,
+      "sha256": "086f939fc9321bffc59181fd7810701e4293d623696a20fc4df4fcd6f5373add"
+    },
+    {
+      "assetId": "sprites.lockbox.frames.lockbox_open_012",
+      "path": "sprites/lockbox/frames/lockbox_open_012.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 765,
+      "frameIndex": 12,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 491856,
+      "sha256": "505e31cc893c569c1c06a433b726e38f84da5e4a99770ed2946d5a7bbb466b09"
+    },
+    {
+      "assetId": "sprites.lockbox.lockbox_open_sheet",
+      "path": "sprites/lockbox/lockbox_open_sheet.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 3548,
+        "height": 1719
+      },
+      "hasAlpha": true,
+      "frameCount": 12,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "geometry": {
+        "columns": 4,
+        "rows": 3,
+        "cellPaddingPx": 2,
+        "frameSizePx": [
+          883,
+          569
+        ],
+        "contentRectsPx": [
+          [
+            2,
+            2,
+            883,
+            569
+          ],
+          [
+            889,
+            2,
+            883,
+            569
+          ],
+          [
+            1776,
+            2,
+            883,
+            569
+          ],
+          [
+            2663,
+            2,
+            883,
+            569
+          ],
+          [
+            2,
+            575,
+            883,
+            569
+          ],
+          [
+            889,
+            575,
+            883,
+            569
+          ],
+          [
+            1776,
+            575,
+            883,
+            569
+          ],
+          [
+            2663,
+            575,
+            883,
+            569
+          ],
+          [
+            2,
+            1148,
+            883,
+            569
+          ],
+          [
+            889,
+            1148,
+            883,
+            569
+          ],
+          [
+            1776,
+            1148,
+            883,
+            569
+          ],
+          [
+            2663,
+            1148,
+            883,
+            569
+          ]
+        ],
+        "sampleTimesMs": [
+          0,
+          95,
+          162,
+          229,
+          296,
+          363,
+          430,
+          497,
+          564,
+          631,
+          698,
+          765
+        ],
+        "sequencePaths": [
+          "sprites/lockbox/frames/lockbox_open_001.webp",
+          "sprites/lockbox/frames/lockbox_open_002.webp",
+          "sprites/lockbox/frames/lockbox_open_003.webp",
+          "sprites/lockbox/frames/lockbox_open_004.webp",
+          "sprites/lockbox/frames/lockbox_open_005.webp",
+          "sprites/lockbox/frames/lockbox_open_006.webp",
+          "sprites/lockbox/frames/lockbox_open_007.webp",
+          "sprites/lockbox/frames/lockbox_open_008.webp",
+          "sprites/lockbox/frames/lockbox_open_009.webp",
+          "sprites/lockbox/frames/lockbox_open_010.webp",
+          "sprites/lockbox/frames/lockbox_open_011.webp",
+          "sprites/lockbox/frames/lockbox_open_012.webp"
+        ]
+      },
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 2755698,
+      "sha256": "85c4add4ed52a132b0a4afb7504afe21c69d5b76a6243d5d35ae937aa2436b2d"
+    },
+    {
+      "assetId": "asset-previews.lockbox_opening_preview",
+      "path": "asset-previews/lockbox_opening_preview.webp",
+      "chapter": 1,
+      "associatedObject": "lockbox",
+      "dimensions": {
+        "width": 883,
+        "height": 569
+      },
+      "hasAlpha": true,
+      "frameCount": 12,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            853,
+            376
+          ],
+          [
+            1568,
+            385
+          ]
+        ],
+        "assetPx": [
+          [
+            149,
+            195
+          ],
+          [
+            864,
+            204
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          704,
+          181
+        ],
+        "sizePx": [
+          883,
+          569
+        ],
+        "normalizedRect": [
+          0.42105263,
+          0.19234857,
+          0.52811005,
+          0.60467588
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the entrance chest.",
+      "suggestedDurationMs": 765,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "preview": true,
+      "previewHoldMs": 850,
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 1639966,
+      "sha256": "6c58e7fad588852472a9bddee455454763e01de03841d402b40e23bf3b6510a8"
+    },
+    {
+      "assetId": "chapter-01.book.book_closed",
+      "path": "chapter-01/book/book_closed.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "closed",
+      "finalState": "closed",
+      "triggerCondition": "Compose the registered notebook.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 47804,
+      "sha256": "a0402384fbb576d7c29d48307c84f54e34d5257e76925851fd65723fc4dfbb68"
+    },
+    {
+      "assetId": "chapter-01.book.book_fixed_body",
+      "path": "chapter-01/book/book_fixed_body.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "support",
+      "finalState": "support",
+      "triggerCondition": "Compose the registered notebook.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 25912,
+      "sha256": "2673d3c45e59826d46c6361340bd1e0905f55476616b115cd05e2f01319f9638"
+    },
+    {
+      "assetId": "chapter-01.book.book_inner_surface",
+      "path": "chapter-01/book/book_inner_surface.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "open",
+      "finalState": "open",
+      "triggerCondition": "Compose the registered notebook.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 20,
+      "playback": "static",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 34746,
+      "sha256": "253797056e570c6042be8d4bc1c1aa458dd94883d614682f86fbc11a1ee767a5"
+    },
+    {
+      "assetId": "chapter-01.book.book_moving_surface_open",
+      "path": "chapter-01/book/book_moving_surface_open.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "open",
+      "finalState": "open",
+      "triggerCondition": "Compose the registered notebook.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 30,
+      "playback": "static",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 26806,
+      "sha256": "5f66242ba002573c579089380d78464e5c2a65058fbb1bd2af1353cf686817e9"
+    },
+    {
+      "assetId": "chapter-01.book.book_moving_texture",
+      "path": "chapter-01/book/book_moving_texture.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 440,
+        "height": 195
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "layered",
+      "initialState": "edge_pose",
+      "finalState": "open",
+      "triggerCondition": "Project the texture on the moving quadrilateral.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "open_geometry",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "geometry": {
+        "edgeQuadPx": [
+          [
+            591,
+            646
+          ],
+          [
+            527,
+            538.6
+          ],
+          [
+            583,
+            632.6
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "openQuadPx": [
+          [
+            591,
+            646
+          ],
+          [
+            427,
+            663
+          ],
+          [
+            433,
+            769
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "basis": "approved_scene_pixels"
+      },
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 15224,
+      "sha256": "e54e3371bafb40447ecc7147771dc01bfe0c0208c7daf4a90065d2f1ba09a1af"
+    },
+    {
+      "assetId": "chapter-01.book.book_interior_texture",
+      "path": "chapter-01/book/book_interior_texture.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 440,
+        "height": 195
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "layered",
+      "initialState": "folded",
+      "finalState": "open",
+      "triggerCondition": "Project the interior at the removed cover.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "interior_visible",
+      "layerOrder": 20,
+      "playback": "one_shot",
+      "geometry": {
+        "quadPx": [
+          [
+            591,
+            646
+          ],
+          [
+            846,
+            627
+          ],
+          [
+            984,
+            715
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "basis": "approved_scene_pixels"
+      },
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 10844,
+      "sha256": "5ca24ab7ee50af1e3a99fd12f83b044604bedcdd7f4bbcba8c7085a17e9bb5b0"
+    },
+    {
+      "assetId": "chapter-01.book.book_replacement_mask",
+      "path": "chapter-01/book/book_replacement_mask.svg",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Cut the photographed cover as opening begins. White marks the replaced area.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 154,
+      "sha256": "f8c4e6d7b62b65372a0bb462ced3db1f2d90bf5677b09c6575ae4571c627a02a"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_001",
+      "path": "sprites/book/frames/book_open_001.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 0,
+      "frameIndex": 1,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 47804,
+      "sha256": "a0402384fbb576d7c29d48307c84f54e34d5257e76925851fd65723fc4dfbb68"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_002",
+      "path": "sprites/book/frames/book_open_002.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 16,
+      "frameIndex": 2,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 59044,
+      "sha256": "87feb840d80390994d669f4cc81ec4ab4cdcb35cf0d784928b0a34cc9d165ba4"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_003",
+      "path": "sprites/book/frames/book_open_003.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 100,
+      "frameIndex": 3,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 62216,
+      "sha256": "cf287c1f142316335cf6599cc54ba25e45518e9d35a6383da27afd8b4cc46fea"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_004",
+      "path": "sprites/book/frames/book_open_004.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 190,
+      "frameIndex": 4,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 65682,
+      "sha256": "600a4cc206ff09d51ea7411ee510676a2fed6b69f7b4adb52e6d52d56ef55bf6"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_005",
+      "path": "sprites/book/frames/book_open_005.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 290,
+      "frameIndex": 5,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 70334,
+      "sha256": "19a913588ec732aed5c84bfb6084e3bbedf29529c631dd1ccb97931d7ef79c55"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_006",
+      "path": "sprites/book/frames/book_open_006.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 390,
+      "frameIndex": 6,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 76252,
+      "sha256": "e0083336eedbca77b444e0fc36a4128f2c7545624d64199eb23c8fcf1d2a2c8e"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_007",
+      "path": "sprites/book/frames/book_open_007.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 490,
+      "frameIndex": 7,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 79306,
+      "sha256": "c45c3f0f485d6767cf0017955e35527f5568f7e6a0304b048bd59b67350cb0bf"
+    },
+    {
+      "assetId": "sprites.book.frames.book_open_008",
+      "path": "sprites/book/frames/book_open_008.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "sampleTimeMs": 590,
+      "frameIndex": 8,
+      "rendering": "Unlit source texture. Apply scene lighting in the renderer.",
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 79254,
+      "sha256": "f0d969593416f2d1446e3fba85bff582b78eea5aa22583e3257bb59267c5033a"
+    },
+    {
+      "assetId": "sprites.book.book_open_sheet",
+      "path": "sprites/book/book_open_sheet.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 2428,
+        "height": 578
+      },
+      "hasAlpha": true,
+      "frameCount": 8,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "geometry": {
+        "columns": 4,
+        "rows": 2,
+        "cellPaddingPx": 2,
+        "frameSizePx": [
+          603,
+          285
+        ],
+        "contentRectsPx": [
+          [
+            2,
+            2,
+            603,
+            285
+          ],
+          [
+            609,
+            2,
+            603,
+            285
+          ],
+          [
+            1216,
+            2,
+            603,
+            285
+          ],
+          [
+            1823,
+            2,
+            603,
+            285
+          ],
+          [
+            2,
+            291,
+            603,
+            285
+          ],
+          [
+            609,
+            291,
+            603,
+            285
+          ],
+          [
+            1216,
+            291,
+            603,
+            285
+          ],
+          [
+            1823,
+            291,
+            603,
+            285
+          ]
+        ],
+        "sampleTimesMs": [
+          0,
+          16,
+          100,
+          190,
+          290,
+          390,
+          490,
+          590
+        ],
+        "sequencePaths": [
+          "sprites/book/frames/book_open_001.webp",
+          "sprites/book/frames/book_open_002.webp",
+          "sprites/book/frames/book_open_003.webp",
+          "sprites/book/frames/book_open_004.webp",
+          "sprites/book/frames/book_open_005.webp",
+          "sprites/book/frames/book_open_006.webp",
+          "sprites/book/frames/book_open_007.webp",
+          "sprites/book/frames/book_open_008.webp"
+        ]
+      },
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 224808,
+      "sha256": "9c9edf5b78017ef752b03d1c9d5ffd78e1f9387e204526909369427cc4f422c4"
+    },
+    {
+      "assetId": "asset-previews.book_opening_preview",
+      "path": "asset-previews/book_opening_preview.webp",
+      "chapter": 1,
+      "associatedObject": "book",
+      "dimensions": {
+        "width": 603,
+        "height": 285
+      },
+      "hasAlpha": true,
+      "frameCount": 8,
+      "pivot": {
+        "kind": "axis",
+        "scenePx": [
+          [
+            591,
+            646
+          ],
+          [
+            650,
+            745
+          ]
+        ],
+        "assetPx": [
+          [
+            186,
+            125
+          ],
+          [
+            245,
+            224
+          ]
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          405,
+          521
+        ],
+        "sizePx": [
+          603,
+          285
+        ],
+        "normalizedRect": [
+          0.24222488,
+          0.55366631,
+          0.36064593,
+          0.30286929
+        ]
+      },
+      "animationMethod": "frame_by_frame",
+      "initialState": "closed",
+      "finalState": "open",
+      "triggerCondition": "Inspect the notebook.",
+      "suggestedDurationMs": 590,
+      "reducedMotionFallback": "last_frame",
+      "layerOrder": 30,
+      "playback": "one_shot",
+      "preview": true,
+      "previewHoldMs": 850,
+      "origin": "Deterministic projection of the approved photographic material using the approved hinge coordinates.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 225472,
+      "sha256": "b8eebb7b3b3091d24bb11572158ff51e27f6e85e464e33a6d3b15bcf3c2670f2"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_rest",
+      "path": "chapter-01/clock/clock_rest.webp",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 254,
+        "height": 264
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          124.5,
+          132
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          292,
+          117
+        ],
+        "sizePx": [
+          254,
+          264
+        ],
+        "normalizedRect": [
+          0.17464115,
+          0.12433581,
+          0.15191388,
+          0.2805526
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Display the photographed clock.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 49308,
+      "sha256": "c06d209f1c7b15b3c173c6ce44d42e76bb7efcb42bdfa48f27d93ebb990ba909"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_body",
+      "path": "chapter-01/clock/clock_body.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the stopped clock.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "show_photographed_clock",
+      "layerOrder": 12,
+      "playback": "static",
+      "mechanics": {},
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 9065,
+      "sha256": "c4eb0196ad971c3e92070fd0b3d51fbae96098265ae62b01b4fcb09baf6b9c08"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_rim_light",
+      "path": "chapter-01/clock/clock_rim_light.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the stopped clock.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "show_photographed_clock",
+      "layerOrder": 13,
+      "playback": "static",
+      "mechanics": {},
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 217,
+      "sha256": "a06afc9d7638a21fcab79eaf3a28be42b3d7370848e96a1e1ca10a86535fcb32"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_hour_hand",
+      "path": "chapter-01/clock/clock_hour_hand.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the stopped clock.",
+      "suggestedDurationMs": 1080,
+      "reducedMotionFallback": "show_photographed_clock",
+      "layerOrder": 14,
+      "playback": "one_shot",
+      "mechanics": {
+        "rotation": {
+          "startDegrees": 252,
+          "endDegrees": -108,
+          "finishPercent": 80,
+          "easing": "cubic-bezier(.29,.71,.28,1)"
+        }
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 242,
+      "sha256": "3be1ea7a3aa70f70af162c621d413d7b3d90091b048902d6b418ce043ae8ccdf"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_minute_hand",
+      "path": "chapter-01/clock/clock_minute_hand.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the stopped clock.",
+      "suggestedDurationMs": 1080,
+      "reducedMotionFallback": "show_photographed_clock",
+      "layerOrder": 15,
+      "playback": "one_shot",
+      "mechanics": {
+        "rotation": {
+          "startDegrees": 141,
+          "endDegrees": -219,
+          "finishPercent": 83,
+          "easing": "cubic-bezier(.23,.64,.24,1)"
+        }
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 222,
+      "sha256": "81c1c2d6f34ee4f9578318f1c9e64317ff2e78f0ab34110056c7f652b0986631"
+    },
+    {
+      "assetId": "chapter-01.clock.clock_axis_cap",
+      "path": "chapter-01/clock/clock_axis_cap.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the stopped clock.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "show_photographed_clock",
+      "layerOrder": 16,
+      "playback": "static",
+      "mechanics": {},
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 203,
+      "sha256": "60176ca51ea1c24d1274b3e23f834ebe9c44cf590ac925053c5505871b03d78b"
+    },
+    {
+      "assetId": "asset-previews.clock_assembly",
+      "path": "asset-previews/clock_assembly.svg",
+      "chapter": 1,
+      "associatedObject": "wall_clock",
+      "dimensions": {
+        "width": 197,
+        "height": 206
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          416.5,
+          249
+        ],
+        "assetPx": [
+          98.5,
+          103
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          318,
+          146
+        ],
+        "sizePx": [
+          197,
+          206
+        ],
+        "normalizedRect": [
+          0.19019139,
+          0.15515409,
+          0.11782297,
+          0.21891605
+        ]
+      },
+      "animationMethod": "reference",
+      "initialState": "stopped",
+      "finalState": "stopped",
+      "triggerCondition": "Inspect the initial layer registration.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 9539,
+      "sha256": "347be79da532d5a4b8054982e5d8614bcf9f9b2088da450dc26e22932d5437e1"
+    },
+    {
+      "assetId": "chapter-01.photograph.photograph_frame",
+      "path": "chapter-01/photograph/photograph_frame.webp",
+      "chapter": 1,
+      "associatedObject": "framed_photograph",
+      "dimensions": {
+        "width": 280,
+        "height": 214
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1106,
+          471
+        ],
+        "sizePx": [
+          280,
+          214
+        ],
+        "normalizedRect": [
+          0.66148325,
+          0.50053135,
+          0.16746411,
+          0.22741764
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "frame",
+      "finalState": "frame",
+      "triggerCondition": "Frame matte.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 20,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 15308,
+      "sha256": "831960a6ad170c8e5ca272e88f975b9a8f31a61371cabf45b5edbb387a6ee38f"
+    },
+    {
+      "assetId": "chapter-01.photograph.photograph_front",
+      "path": "chapter-01/photograph/photograph_front.webp",
+      "chapter": 1,
+      "associatedObject": "framed_photograph",
+      "dimensions": {
+        "width": 280,
+        "height": 214
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          1248,
+          634.33
+        ],
+        "assetPx": [
+          142,
+          163.33000000000004
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1106,
+          471
+        ],
+        "sizePx": [
+          280,
+          214
+        ],
+        "normalizedRect": [
+          0.66148325,
+          0.50053135,
+          0.16746411,
+          0.22741764
+        ]
+      },
+      "animationMethod": "front_back",
+      "initialState": "muted_front",
+      "finalState": "color_from_same_front",
+      "triggerCondition": "Inspect the framed photograph.",
+      "suggestedDurationMs": 1420,
+      "reducedMotionFallback": "show_color_front",
+      "layerOrder": 21,
+      "playback": "one_shot",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 47634,
+      "sha256": "557df69bfe64df7692508adf4a1c0bb06ebad9df4a9f0f5ada9361cb8f3cd1d8"
+    },
+    {
+      "assetId": "chapter-01.photograph.photograph_revealed",
+      "path": "chapter-01/photograph/photograph_revealed.webp",
+      "chapter": 1,
+      "associatedObject": "framed_photograph",
+      "dimensions": {
+        "width": 280,
+        "height": 214
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          1248,
+          634.33
+        ],
+        "assetPx": [
+          142,
+          163.33000000000004
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1106,
+          471
+        ],
+        "sizePx": [
+          280,
+          214
+        ],
+        "normalizedRect": [
+          0.66148325,
+          0.50053135,
+          0.16746411,
+          0.22741764
+        ]
+      },
+      "animationMethod": "front_back",
+      "initialState": "muted_front",
+      "finalState": "color_from_same_front",
+      "triggerCondition": "Inspect the framed photograph.",
+      "suggestedDurationMs": 1420,
+      "reducedMotionFallback": "show_color_front",
+      "layerOrder": 21,
+      "playback": "one_shot",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 61846,
+      "sha256": "d2a8c96606b6390dc8f8c67e916319ca0341b58ed9b577208f0c16dbad0d22ac"
+    },
+    {
+      "assetId": "chapter-01.photograph.photograph_color_source",
+      "path": "chapter-01/photograph/photograph_color_source.webp",
+      "chapter": 1,
+      "associatedObject": "framed_photograph",
+      "dimensions": {
+        "width": 700,
+        "height": 467
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "layered",
+      "initialState": "color_source",
+      "finalState": "color_source",
+      "triggerCondition": "Fit artwork to the photo insert.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 21,
+      "playback": "static",
+      "origin": "Original LOCKBOX artwork embedded in the approved HTML. Base photograph created with OpenAI image generation.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 70776,
+      "sha256": "c4274e9d9ef96c4045d73955e76bdb31fefae25a1c5938c1c909d04784a2c1db"
+    },
+    {
+      "assetId": "chapter-01.photograph.photograph_back",
+      "path": "chapter-01/photograph/photograph_back.webp",
+      "chapter": 1,
+      "associatedObject": "framed_photograph",
+      "dimensions": {
+        "width": 280,
+        "height": 214
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          1248,
+          571
+        ],
+        "assetPx": [
+          142,
+          100
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1106,
+          471
+        ],
+        "sizePx": [
+          280,
+          214
+        ],
+        "normalizedRect": [
+          0.66148325,
+          0.50053135,
+          0.16746411,
+          0.22741764
+        ]
+      },
+      "animationMethod": "front_back",
+      "initialState": "front",
+      "finalState": "blank_verso",
+      "triggerCondition": "Optional Creator flip.",
+      "suggestedDurationMs": 520,
+      "reducedMotionFallback": "show_selected_side",
+      "layerOrder": 21,
+      "playback": "one_shot",
+      "creatorVariant": true,
+      "origin": "Blank material derived from the approved notebook page. Creator-ready optional variant.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 38294,
+      "sha256": "f06f7a1c43650acb69c267b282e52234f0d475190c6b2f9c94f96eefdbf3bbe6"
+    },
+    {
+      "assetId": "chapter-02.drawer.archive_drawer_rest",
+      "path": "chapter-02/drawer/archive_drawer_rest.webp",
+      "chapter": 2,
+      "associatedObject": "catalog_drawer",
+      "dimensions": {
+        "width": 177,
+        "height": 144
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          271,
+          416
+        ],
+        "sizePx": [
+          177,
+          144
+        ],
+        "normalizedRect": [
+          0.16208134,
+          0.44208289,
+          0.10586124,
+          0.15302869
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "ajar_with_tab_low",
+      "finalState": "ajar_with_tab_raised",
+      "triggerCondition": "Inspect the catalog drawer.",
+      "suggestedDurationMs": 640,
+      "reducedMotionFallback": "show_raised_tab",
+      "layerOrder": 25,
+      "playback": "one_shot",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 25444,
+      "sha256": "8563a6f8dbf166e72a5cf9ace6d1bf208d9759f78bfefb66b0fe1bf7b2311bb2"
+    },
+    {
+      "assetId": "chapter-02.drawer.archive_drawer_revealed",
+      "path": "chapter-02/drawer/archive_drawer_revealed.webp",
+      "chapter": 2,
+      "associatedObject": "catalog_drawer",
+      "dimensions": {
+        "width": 177,
+        "height": 144
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          271,
+          416
+        ],
+        "sizePx": [
+          177,
+          144
+        ],
+        "normalizedRect": [
+          0.16208134,
+          0.44208289,
+          0.10586124,
+          0.15302869
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "ajar_with_tab_low",
+      "finalState": "ajar_with_tab_raised",
+      "triggerCondition": "Inspect the catalog drawer.",
+      "suggestedDurationMs": 640,
+      "reducedMotionFallback": "show_raised_tab",
+      "layerOrder": 25,
+      "playback": "one_shot",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 24120,
+      "sha256": "1291e055457cca706b42eeac64a6bccc1614887091ef96a5757d218dd9275fd8"
+    },
+    {
+      "assetId": "chapter-02.drawer.archive_drawer_face",
+      "path": "chapter-02/drawer/archive_drawer_face.webp",
+      "chapter": 2,
+      "associatedObject": "catalog_drawer",
+      "dimensions": {
+        "width": 140,
+        "height": 82
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          285,
+          470
+        ],
+        "sizePx": [
+          140,
+          82
+        ],
+        "normalizedRect": [
+          0.17045455,
+          0.49946865,
+          0.08373206,
+          0.08714134
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "ajar",
+      "finalState": "ajar",
+      "triggerCondition": "Overlay the drawer lip above the tab.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 30,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 10190,
+      "sha256": "b7d17280cfaf42ba4dcb3b8fa585a802fa307ad279d7e775470ed1735f54d18c"
+    },
+    {
+      "assetId": "chapter-02.drawer.archive_document_tab",
+      "path": "chapter-02/drawer/archive_document_tab.png",
+      "chapter": 2,
+      "associatedObject": "catalog_drawer",
+      "dimensions": {
+        "width": 87,
+        "height": 78
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          308,
+          419
+        ],
+        "sizePx": [
+          87,
+          78
+        ],
+        "normalizedRect": [
+          0.18421053,
+          0.44527099,
+          0.05203349,
+          0.08289054
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "tab_low",
+      "finalState": "tab_raised",
+      "triggerCondition": "Inspect the catalog drawer.",
+      "suggestedDurationMs": 640,
+      "reducedMotionFallback": "show_raised_tab",
+      "layerOrder": 25,
+      "playback": "one_shot",
+      "mechanics": {
+        "initialTranslationPx": [
+          0,
+          44
+        ],
+        "finalTranslationPx": [
+          0,
+          0
+        ],
+        "clipBottomY": 476,
+        "easing": "cubic-bezier(.17,.72,.28,1)",
+        "digitAnchorPx": [
+          349,
+          451
+        ]
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 3494,
+      "sha256": "533ebed86ecf9171ce3d6d31d2ea632c8dc266bd39434605b5a6e9b27e37d926"
+    },
+    {
+      "assetId": "chapter-02.magnifier.archive_document",
+      "path": "chapter-02/magnifier/archive_document.webp",
+      "chapter": 2,
+      "associatedObject": "archive_document",
+      "dimensions": {
+        "width": 429,
+        "height": 106
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          602,
+          672
+        ],
+        "sizePx": [
+          429,
+          106
+        ],
+        "normalizedRect": [
+          0.36004785,
+          0.7141339,
+          0.25657895,
+          0.11264612
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "archival_folder",
+      "finalState": "archival_folder",
+      "triggerCondition": "Photographic folder on the counter.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "notes": "Original folder plate includes the magnifier and its contact shadow.",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 36148,
+      "sha256": "18ba5e22e76bde0fcb4eb1d889a514035f2181e7be7090f7fac2f954dd699ef2"
+    },
+    {
+      "assetId": "chapter-02.magnifier.magnifier_body",
+      "path": "chapter-02/magnifier/magnifier_body.webp",
+      "chapter": 2,
+      "associatedObject": "magnifying_glass",
+      "dimensions": {
+        "width": 236,
+        "height": 75
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          780,
+          704
+        ],
+        "assetPx": [
+          59,
+          24
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          721,
+          680
+        ],
+        "sizePx": [
+          236,
+          75
+        ],
+        "normalizedRect": [
+          0.4312201,
+          0.72263549,
+          0.14114833,
+          0.07970244
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "rest",
+      "finalState": "rest",
+      "triggerCondition": "Register the magnifier by its center.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 20,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 14158,
+      "sha256": "05c7e11f1afb02472ee65ba6f9198dc4e64592e50caa426f5e73dc8aa6b1f302"
+    },
+    {
+      "assetId": "chapter-02.magnifier.magnifier_glass",
+      "path": "chapter-02/magnifier/magnifier_glass.webp",
+      "chapter": 2,
+      "associatedObject": "magnifying_glass",
+      "dimensions": {
+        "width": 236,
+        "height": 75
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          780,
+          704
+        ],
+        "assetPx": [
+          59,
+          24
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          721,
+          680
+        ],
+        "sizePx": [
+          236,
+          75
+        ],
+        "normalizedRect": [
+          0.4312201,
+          0.72263549,
+          0.14114833,
+          0.07970244
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "rest",
+      "finalState": "rest",
+      "triggerCondition": "Register the magnifier by its center.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 21,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 5194,
+      "sha256": "34ef00c416f3f4519ac5df12c4e2ad4881fb6a2a393cbbe0e4f0223b4669467c"
+    },
+    {
+      "assetId": "chapter-02.magnifier.magnifier_focus",
+      "path": "chapter-02/magnifier/magnifier_focus.png",
+      "chapter": 2,
+      "associatedObject": "magnifying_glass",
+      "dimensions": {
+        "width": 135,
+        "height": 69
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          710,
+          674
+        ],
+        "sizePx": [
+          135,
+          69
+        ],
+        "normalizedRect": [
+          0.42464115,
+          0.7162593,
+          0.08074163,
+          0.07332625
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "unfocused",
+      "finalState": "focused",
+      "triggerCondition": "Inspect the magnifier.",
+      "suggestedDurationMs": 700,
+      "reducedMotionFallback": "show_focus",
+      "layerOrder": 22,
+      "playback": "one_shot",
+      "mechanics": {
+        "digitAnchorPx": [
+          778,
+          706
+        ]
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 6539,
+      "sha256": "fb88d2a9956bf5001c00095b37eb8387e7eb270336680ce3d993554a0cbb5278"
+    },
+    {
+      "assetId": "chapter-02.floor-plan.archive_floor_plan",
+      "path": "chapter-02/floor-plan/archive_floor_plan.webp",
+      "chapter": 2,
+      "associatedObject": "floor_plan",
+      "dimensions": {
+        "width": 445,
+        "height": 328
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1204,
+          242
+        ],
+        "sizePx": [
+          445,
+          328
+        ],
+        "normalizedRect": [
+          0.72009569,
+          0.25717322,
+          0.26614833,
+          0.34856536
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "paper",
+      "finalState": "paper",
+      "triggerCondition": "Display approved floor plan.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 105674,
+      "sha256": "0654aa717743739bc0c8b6bc4b4c5bcc5d8fb15e0a2d5e20e512b639b1b1ea2f"
+    },
+    {
+      "assetId": "chapter-02.floor-plan.archive_floor_plan_route",
+      "path": "chapter-02/floor-plan/archive_floor_plan_route.svg",
+      "chapter": 2,
+      "associatedObject": "floor_plan",
+      "dimensions": {
+        "width": 445,
+        "height": 328
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1204,
+          242
+        ],
+        "sizePx": [
+          445,
+          328
+        ],
+        "normalizedRect": [
+          0.72009569,
+          0.25717322,
+          0.26614833,
+          0.34856536
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "route_hidden",
+      "finalState": "route_drawn",
+      "triggerCondition": "Inspect the floor plan.",
+      "suggestedDurationMs": 820,
+      "reducedMotionFallback": "show_complete_route",
+      "layerOrder": 21,
+      "playback": "one_shot",
+      "mechanics": {
+        "digitAnchorPx": [
+          1606.5,
+          379.5
+        ],
+        "path": "stroke-dashoffset 1 to 0"
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 374,
+      "sha256": "bdf05fd6d5bca1465262bffaee7444180f429c4b9f7d843809c76618486fc36a"
+    },
+    {
+      "assetId": "chapter-03.environment.observatory_night",
+      "path": "chapter-03/environment/observatory_night.webp",
+      "chapter": 3,
+      "associatedObject": "observatory_lighting",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "night",
+      "finalState": "night",
+      "triggerCondition": "Winding the clock reveals the last hour. The final lock reveals daybreak.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "show_destination_state",
+      "layerOrder": 0,
+      "playback": "one_shot",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 229068,
+      "sha256": "2d67a03f4a4139a82d825fe28e3da8642e9eda7c008c913891c1ca6f14d02b1d"
+    },
+    {
+      "assetId": "chapter-03.environment.observatory_last_hour",
+      "path": "chapter-03/environment/observatory_last_hour.webp",
+      "chapter": 3,
+      "associatedObject": "observatory_lighting",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "night",
+      "finalState": "last_hour",
+      "triggerCondition": "Winding the clock reveals the last hour. The final lock reveals daybreak.",
+      "suggestedDurationMs": 960,
+      "reducedMotionFallback": "show_destination_state",
+      "layerOrder": 0,
+      "playback": "one_shot",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 230704,
+      "sha256": "1891b93e66e6579aafed359d5524076742a7067e2ad2389b393289321d8c864e"
+    },
+    {
+      "assetId": "chapter-03.environment.observatory_daybreak",
+      "path": "chapter-03/environment/observatory_daybreak.webp",
+      "chapter": 3,
+      "associatedObject": "observatory_lighting",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "environmental_state",
+      "initialState": "night",
+      "finalState": "daybreak",
+      "triggerCondition": "Winding the clock reveals the last hour. The final lock reveals daybreak.",
+      "suggestedDurationMs": 1100,
+      "reducedMotionFallback": "show_destination_state",
+      "layerOrder": 0,
+      "playback": "one_shot",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 248798,
+      "sha256": "84a7a059d1aab93ed8211c5445c31faefa42a884137132431ee7f30e1f91cd25"
+    },
+    {
+      "assetId": "chapter-03.clock.observatory_clock_rim",
+      "path": "chapter-03/clock/observatory_clock_rim.webp",
+      "chapter": 3,
+      "associatedObject": "observatory_clock",
+      "dimensions": {
+        "width": 383,
+        "height": 423
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          306,
+          440
+        ],
+        "assetPx": [
+          205,
+          211
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          101,
+          229
+        ],
+        "sizePx": [
+          383,
+          423
+        ],
+        "normalizedRect": [
+          0.0604067,
+          0.24335813,
+          0.22906699,
+          0.44952179
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "rim",
+      "finalState": "rim",
+      "triggerCondition": "Keep frame and furniture registered to the room.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 96952,
+      "sha256": "83b31918cd2001060e0ed77dbeafb0e40973d1d93570058a8b49557708adf2c3"
+    },
+    {
+      "assetId": "chapter-03.clock.observatory_clock_disk",
+      "path": "chapter-03/clock/observatory_clock_disk.webp",
+      "chapter": 3,
+      "associatedObject": "observatory_clock",
+      "dimensions": {
+        "width": 286,
+        "height": 286
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          306,
+          440
+        ],
+        "assetPx": [
+          143,
+          143
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          163,
+          297
+        ],
+        "sizePx": [
+          286,
+          286
+        ],
+        "normalizedRect": [
+          0.09748804,
+          0.31562168,
+          0.17105263,
+          0.30393199
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "stopped",
+      "finalState": "last_hour_recovered",
+      "triggerCondition": "Inspect the observatory clock.",
+      "suggestedDurationMs": 910,
+      "reducedMotionFallback": "show_end_pose",
+      "layerOrder": 20,
+      "playback": "one_shot",
+      "mechanics": {
+        "keyframes": [
+          [
+            0,
+            0
+          ],
+          [
+            0.13,
+            6
+          ],
+          [
+            0.87,
+            -366
+          ],
+          [
+            1,
+            -360
+          ]
+        ],
+        "easing": "cubic-bezier(.32,.06,.22,1)"
+      },
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 61258,
+      "sha256": "09384bf47b1c4a342c67d15673efde6b92dcd390383af31078d2ef5563da067d"
+    },
+    {
+      "assetId": "chapter-03.clock.observatory_clock_disk_mask",
+      "path": "chapter-03/clock/observatory_clock_disk_mask.svg",
+      "chapter": 3,
+      "associatedObject": "observatory_clock",
+      "dimensions": {
+        "width": 286,
+        "height": 286
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          163,
+          297
+        ],
+        "sizePx": [
+          286,
+          286
+        ],
+        "normalizedRect": [
+          0.09748804,
+          0.31562168,
+          0.17105263,
+          0.30393199
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Remove the fixed disk under the rotating disk. White marks replacement.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 2266,
+      "sha256": "83f61a280a8a2fc98b8b72466d0690429db2a023c8d1f71d1592e6dd370dd834"
+    },
+    {
+      "assetId": "chapter-03.telescope.telescope_body",
+      "path": "chapter-03/telescope/telescope_body.webp",
+      "chapter": 3,
+      "associatedObject": "telescope",
+      "dimensions": {
+        "width": 373,
+        "height": 556
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          716,
+          529
+        ],
+        "assetPx": [
+          54,
+          272
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          662,
+          257
+        ],
+        "sizePx": [
+          373,
+          556
+        ],
+        "normalizedRect": [
+          0.39593301,
+          0.27311371,
+          0.22308612,
+          0.59086079
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "rest",
+      "finalState": "rest",
+      "triggerCondition": "Register the telescope and eyepiece.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 132726,
+      "sha256": "737c49266dc063356f2d12df9017fbfd50b5d164d2009d94e7016c877437d288"
+    },
+    {
+      "assetId": "chapter-03.telescope.telescope_eyepiece_glass",
+      "path": "chapter-03/telescope/telescope_eyepiece_glass.webp",
+      "chapter": 3,
+      "associatedObject": "telescope",
+      "dimensions": {
+        "width": 373,
+        "height": 556
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          716,
+          529
+        ],
+        "assetPx": [
+          54,
+          272
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          662,
+          257
+        ],
+        "sizePx": [
+          373,
+          556
+        ],
+        "normalizedRect": [
+          0.39593301,
+          0.27311371,
+          0.22308612,
+          0.59086079
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "rest",
+      "finalState": "rest",
+      "triggerCondition": "Register the telescope and eyepiece.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 20,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 3442,
+      "sha256": "48ec734dfce416c6ba711f95c8a2f028fe744a7f7dc6ec274299dd42406491fa"
+    },
+    {
+      "assetId": "chapter-03.telescope.telescope_focus",
+      "path": "chapter-03/telescope/telescope_focus.png",
+      "chapter": 3,
+      "associatedObject": "telescope",
+      "dimensions": {
+        "width": 100,
+        "height": 109
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "scenePx": [
+          716,
+          529
+        ],
+        "assetPx": [
+          50,
+          55
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          666,
+          474
+        ],
+        "sizePx": [
+          100,
+          109
+        ],
+        "normalizedRect": [
+          0.39832536,
+          0.50371945,
+          0.05980861,
+          0.11583422
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "unfocused",
+      "finalState": "focused",
+      "triggerCondition": "Inspect telescope after the clock.",
+      "suggestedDurationMs": 660,
+      "reducedMotionFallback": "show_focus",
+      "layerOrder": 22,
+      "playback": "one_shot",
+      "mechanics": {
+        "digitAnchorPx": [
+          716,
+          529
+        ]
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 10595,
+      "sha256": "44220b30b33a1a2ad1e714ce6489015166601f9a24f14c8da892fd8c5ca4a15c"
+    },
+    {
+      "assetId": "chapter-03.star-chart.observatory_star_chart",
+      "path": "chapter-03/star-chart/observatory_star_chart.webp",
+      "chapter": 3,
+      "associatedObject": "star_chart",
+      "dimensions": {
+        "width": 321,
+        "height": 265
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1189,
+          340
+        ],
+        "sizePx": [
+          321,
+          265
+        ],
+        "normalizedRect": [
+          0.7111244,
+          0.36131775,
+          0.19198565,
+          0.2816153
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "paper",
+      "finalState": "paper",
+      "triggerCondition": "Display approved chart.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 10,
+      "playback": "static",
+      "origin": "Deterministic matte or crop from approved LOCKBOX artwork.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 74340,
+      "sha256": "b65b3dbebc690c55072aca9bdcfacdc9a03a21d31ded868b40c9cd19c00b80ac"
+    },
+    {
+      "assetId": "chapter-03.star-chart.star_chart_constellation",
+      "path": "chapter-03/star-chart/star_chart_constellation.svg",
+      "chapter": 3,
+      "associatedObject": "star_chart",
+      "dimensions": {
+        "width": 321,
+        "height": 265
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          1189,
+          340
+        ],
+        "sizePx": [
+          321,
+          265
+        ],
+        "normalizedRect": [
+          0.7111244,
+          0.36131775,
+          0.19198565,
+          0.2816153
+        ]
+      },
+      "animationMethod": "layered",
+      "initialState": "trace_hidden",
+      "finalState": "trace_drawn",
+      "triggerCondition": "Inspect chart after the clock.",
+      "suggestedDurationMs": 880,
+      "reducedMotionFallback": "show_complete_trace",
+      "layerOrder": 21,
+      "playback": "one_shot",
+      "mechanics": {
+        "digitAnchorPx": [
+          1480.5,
+          395
+        ],
+        "path": "stroke-dashoffset 1 to 0"
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 669,
+      "sha256": "5b4acbc3834660dd2a2beadb9a9320773eed8d2d4e6cbc507624c980d747cdfc"
+    },
+    {
+      "assetId": "effects.forgotten_entrance_window_mask",
+      "path": "effects/forgotten_entrance_window_mask.svg",
+      "chapter": 1,
+      "associatedObject": "forgotten_entrance_window",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Clip the rain or lighting to these world-space panes. White marks the effect aperture.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 509,
+      "sha256": "e23ed404ed297b0731f4e6f5af18015a64a85304b61fcc20267e1165f3c99c61"
+    },
+    {
+      "assetId": "effects.forgotten_room_window_mask",
+      "path": "effects/forgotten_room_window_mask.svg",
+      "chapter": 1,
+      "associatedObject": "forgotten_room_window",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Clip the rain or lighting to these world-space panes. White marks the effect aperture.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 409,
+      "sha256": "b9ecda2754f66e1292c258d1a7eeb4b7f7e4977bc09cf3e4f988f1769e6d525a"
+    },
+    {
+      "assetId": "effects.archive_transom_mask",
+      "path": "effects/archive_transom_mask.svg",
+      "chapter": 2,
+      "associatedObject": "archive_transom",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Clip the rain or lighting to these world-space panes. White marks the effect aperture.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 373,
+      "sha256": "59ed23d450ecd7f6942cd466e59115dce1d4d14b43d61dc8be0fe03a154acf40"
+    },
+    {
+      "assetId": "effects.observatory_sky_mask",
+      "path": "effects/observatory_sky_mask.svg",
+      "chapter": 3,
+      "associatedObject": "observatory_sky",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "approved_scene_pixels",
+        "originPx": [
+          0,
+          0
+        ],
+        "sizePx": [
+          1672,
+          941
+        ],
+        "normalizedRect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animationMethod": "mask",
+      "initialState": "opaque_inside",
+      "finalState": "opaque_inside",
+      "triggerCondition": "Clip the rain or lighting to these world-space panes. White marks the effect aperture.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 1,
+      "playback": "static",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 540,
+      "sha256": "8c1d620ba46d0780dec19046820687f6623ba2beeebf536e45df22cc1cd7a1ef"
+    },
+    {
+      "assetId": "effects.discovery_glint",
+      "path": "effects/discovery_glint.svg",
+      "chapter": "shared",
+      "associatedObject": "discovery",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "procedural_effect",
+      "initialState": "clear",
+      "finalState": "clear",
+      "triggerCondition": "A clue has been collected.",
+      "suggestedDurationMs": 730,
+      "reducedMotionFallback": "static_reveal_only",
+      "layerOrder": 40,
+      "playback": "one_shot",
+      "mechanics": {
+        "sourceScale": [
+          0.35,
+          1.72
+        ],
+        "peakOpacity": 0.9
+      },
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 365,
+      "sha256": "7669e5e79022fb668837ed6e360ab393b536466339310982d1b1d54feb5b840f"
+    },
+    {
+      "assetId": "effects.atmosphere",
+      "path": "effects/atmosphere.json",
+      "chapter": "shared",
+      "associatedObject": "weather_and_light",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "procedural_effect",
+      "initialState": "ambient",
+      "finalState": "ambient",
+      "triggerCondition": "Scene or discovery event.",
+      "suggestedDurationMs": 1000,
+      "reducedMotionFallback": "static",
+      "layerOrder": 40,
+      "playback": "loop",
+      "origin": "Rasterized or extracted from the approved LOCKBOX CSS or vector geometry.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 11939,
+      "sha256": "d010f50fc61001bcec6a04a54e7adbf6b26ebda3bf68af9adaa93b834b03e845"
+    },
+    {
+      "assetId": "shared.reusable.letter_front",
+      "path": "shared/reusable/letter_front.webp",
+      "chapter": "shared",
+      "associatedObject": "letter_paper",
+      "dimensions": {
+        "width": 592,
+        "height": 356
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "assetPx": [
+          296,
+          178
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "front_back",
+      "initialState": "front",
+      "finalState": "blank_verso",
+      "triggerCondition": "Optional Creator letter reveal.",
+      "suggestedDurationMs": 520,
+      "reducedMotionFallback": "show_selected_side",
+      "layerOrder": 20,
+      "playback": "one_shot",
+      "creatorVariant": true,
+      "origin": "Blank material derived from the approved notebook page. Creator-ready optional variant.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 112640,
+      "sha256": "d935dd76019b791deceb93999b35b3fdfa8455a457aa9437105380d6268f887a"
+    },
+    {
+      "assetId": "shared.reusable.letter_back",
+      "path": "shared/reusable/letter_back.webp",
+      "chapter": "shared",
+      "associatedObject": "letter_paper",
+      "dimensions": {
+        "width": 592,
+        "height": 356
+      },
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": {
+        "kind": "point",
+        "assetPx": [
+          296,
+          178
+        ]
+      },
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "front_back",
+      "initialState": "front",
+      "finalState": "blank_verso",
+      "triggerCondition": "Optional Creator letter reveal.",
+      "suggestedDurationMs": 520,
+      "reducedMotionFallback": "show_selected_side",
+      "layerOrder": 20,
+      "playback": "one_shot",
+      "creatorVariant": true,
+      "origin": "Blank material derived from the approved notebook page. Creator-ready optional variant.",
+      "licenseId": "lockbox_project_artwork",
+      "bytes": 112968,
+      "sha256": "60c53d8c73ebbd6ccc4a27ae9d6e2da5a12870956405282f93eeb4fcd602db40"
+    },
+    {
+      "assetId": "shared.fonts.cormorant-italic",
+      "path": "shared/fonts/cormorant-italic.woff2",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 23924,
+      "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f"
+    },
+    {
+      "assetId": "shared.fonts.cormorant",
+      "path": "shared/fonts/cormorant.woff2",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 23312,
+      "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8"
+    },
+    {
+      "assetId": "shared.fonts.cormorantgaramond-OFL",
+      "path": "shared/fonts/cormorantgaramond-OFL.txt",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 4387,
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+    },
+    {
+      "assetId": "shared.fonts.ibmplexmono-OFL",
+      "path": "shared/fonts/ibmplexmono-OFL.txt",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "assetId": "shared.fonts.inter-OFL",
+      "path": "shared/fonts/inter-OFL.txt",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "assetId": "shared.fonts.inter",
+      "path": "shared/fonts/inter.woff2",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "assetId": "shared.fonts.plex-mono",
+      "path": "shared/fonts/plex-mono.woff2",
+      "chapter": "shared",
+      "associatedObject": "typeface",
+      "dimensions": null,
+      "hasAlpha": false,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "installed",
+      "finalState": "installed",
+      "triggerCondition": "Load the supplied project font.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 0,
+      "playback": "static",
+      "origin": "The same typeface or license distributed with the approved prototype.",
+      "licenseId": "sil_ofl_1_1",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "assetId": "shared.icons",
+      "path": "shared/icons.svg",
+      "chapter": "shared",
+      "associatedObject": "ui_icon_symbols",
+      "dimensions": null,
+      "hasAlpha": true,
+      "frameCount": 1,
+      "pivot": null,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "animationMethod": "static",
+      "initialState": "symbol",
+      "finalState": "symbol",
+      "triggerCondition": "Use as separate interface symbols.",
+      "suggestedDurationMs": 0,
+      "reducedMotionFallback": "preserve_current_state",
+      "layerOrder": 50,
+      "playback": "static",
+      "origin": "Original inline LOCKBOX interface symbol library.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 3020,
+      "sha256": "43ae90ddd2210c056af3cea93c3d98c3dc16de6698b0dc041b01f5ba5fe01bfe"
+    },
+    {
+      "assetId": "asset-previews.contact_sheet_sequences",
+      "path": "asset-previews/contact_sheet_sequences.png",
+      "chapter": "shared",
+      "associatedObject": "asset_review",
+      "dimensions": {
+        "width": 1740,
+        "height": 2412
+      },
+      "hasAlpha": false,
+      "animationMethod": "reference",
+      "frameCount": 1,
+      "suggestedDurationMs": 0,
+      "pivot": null,
+      "layerOrder": 0,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "initialState": "reference",
+      "finalState": "reference",
+      "triggerCondition": "Review the exported assets.",
+      "playback": "static",
+      "reducedMotionFallback": "unchanged",
+      "origin": "Contact sheet assembled from the exported asset files.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 1110364,
+      "sha256": "2e2004dfa00c981e5b5e7dde1d46f0af070cefc3e75aa047f126f7cb1f60d9ac"
+    },
+    {
+      "assetId": "asset-previews.contact_sheet_layers",
+      "path": "asset-previews/contact_sheet_layers.png",
+      "chapter": "shared",
+      "associatedObject": "asset_review",
+      "dimensions": {
+        "width": 1740,
+        "height": 2510
+      },
+      "hasAlpha": false,
+      "animationMethod": "reference",
+      "frameCount": 1,
+      "suggestedDurationMs": 0,
+      "pivot": null,
+      "layerOrder": 0,
+      "placement": {
+        "coordinateSpace": "asset_local"
+      },
+      "initialState": "reference",
+      "finalState": "reference",
+      "triggerCondition": "Review the exported assets.",
+      "playback": "static",
+      "reducedMotionFallback": "unchanged",
+      "origin": "Contact sheet assembled from the exported asset files.",
+      "licenseId": "lockbox_project_vectors",
+      "bytes": 964706,
+      "sha256": "c2b0c4feda23ff5b1899f510c3588c3b15944678336f87a8c526893cfe7cd0bb"
+    }
+  ]
+}
