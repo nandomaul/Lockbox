@@ -27,7 +27,9 @@ export function IconLibrary() {
         <symbol id="icon-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
         <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
         <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M5 7h14m-12 0 1 13h8l1-13m-7 0V4h4v3m-3 3v6m2-6v6"/></symbol>
-        <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9.5h.01m4 0h.01m4 0h.01m4 0h.01M6 14.5h.01M9 14.5h6m3 0h.01"/></symbol>
+        <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="icon-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+      <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9.5h.01m4 0h.01m4 0h.01m4 0h.01M6 14.5h.01M9 14.5h6m3 0h.01"/></symbol>
       </svg>
     </>
   );

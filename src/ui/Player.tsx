@@ -30,6 +30,10 @@ export function Player() {
                 <h2>Evidence</h2><p id="clue-count" aria-live="polite">0 / 3 found</p><p id="stage-lock-code" hidden></p>
               </div>
               <ol className="evidence-list" id="evidence-list" aria-label="Clues in lock order"></ol>
+              <div className="inventory" id="inventory" hidden>
+                <h3>Inventory</h3>
+                <ul id="inventory-list" aria-label="Items you are carrying"></ul>
+              </div>
             </div>
             <button type="button" className="button button-brass lock-button" id="open-lock" disabled>
               <svg className="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span>Open the lock</span>

@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Regression reminder for engine changes",
+      "description": "Reminds the agent to run the browser suites after changing the player, engine or studio controller.",
+      "trigger": "PostFileSave",
+      "matcher": "src/(engine|app)/.*\\.ts$",
+      "action": { "type": "agent", "prompt": "You changed the engine or a screen controller. Before finishing, run `npm run build` and `npm run e2e` (three chapters, Creator Studio acceptance, phone layout) and report the actual results." }
+    }
+  ]
+}

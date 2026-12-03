@@ -25,6 +25,7 @@ export type InteractionKind =
 
 export type MotionPreset =
   | "auto"
+  | "asset"
   | "chapter"
   | "glow"
   | "hinge"
@@ -50,6 +51,20 @@ export interface Interaction {
   trigger: string;
 }
 
+/** A placed library object (schema version 2). The clue's x/y is the object's centre. */
+export interface Prop {
+  /** Library asset id, see domain/library.ts. */
+  asset: string;
+  /** Width as a fraction of the photo width. Height follows the artwork's aspect ratio. */
+  scale: number;
+  /** Degrees, -180..180. */
+  rotation: number;
+  /** Stacking order; higher draws in front. */
+  layer: number;
+  /** "lens": only visible inside the Ghost Lens beam. */
+  visibility: "always" | "lens";
+}
+
 export interface Clue {
   id: string;
   /** Normalised 0..1 across the image. null while unplaced in a draft. */
@@ -60,11 +75,16 @@ export interface Clue {
   /** Single digit "0".."9" (empty only in drafts). */
   digit: string;
   interaction: Interaction;
+  /** Optional placed artwork (version 2 only). */
+  prop?: Prop;
 }
 
-/** The portable `.lockbox` file, schema version 1. */
+/**
+ * The portable `.lockbox` file. Version 1 is the original hotspot format.
+ * Version 2 adds optional `prop` artwork on clues and the "asset" animation.
+ */
 export interface Experience {
-  version: 1;
+  version: 1 | 2;
   title: string;
   opening: string;
   reward: string;

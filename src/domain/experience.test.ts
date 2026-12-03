@@ -67,7 +67,7 @@ describe("parseExperience", () => {
   it.each([
     ["remote image URL", { image: "https://example.com/a.png" }],
     ["SVG image", { image: "data:image/svg+xml;base64,PHN2Zz4=" }],
-    ["schema version 2", { version: 2 }],
+    ["unknown schema version 3", { version: 3 }],
     ["title over 70 characters", { title: "x".repeat(71) }],
     ["more than six clues", { clues: Array.from({ length: 7 }, (_, i) => ({ id: "c" + i, x: 0.5, y: 0.5, title: "t", text: "", digit: "1" })) }],
     ["empty reward", { reward: " " }]
@@ -101,7 +101,7 @@ describe("parseExperience", () => {
     const file = valid() as unknown as { clues: Record<string, unknown>[] };
     file.clues[0].interaction = { initialState: "locked", after: "b" };
     file.clues[1].interaction = { initialState: "locked", after: "a" };
-    expect(() => parseExperience(file)).toThrow(/cannot be reached/);
+    expect(() => parseExperience(file)).toThrow(/Circular condition: “Pot” → “Gate” → “Pot”/);
   });
 });
 
@@ -113,8 +113,9 @@ describe("draftProblem", () => {
   it("explains what is missing", () => {
     const draft = parseExperience(valid());
     draft.clues[1].x = null;
-    expect(draftProblem(draft)).toMatch(/Place each clue/);
     draft.title = "";
+    expect(draftProblem(draft)).toMatch(/Place each clue/);
+    draft.clues[1].x = 0.5;
     expect(draftProblem(draft)).toMatch(/title/);
   });
 });

@@ -7,14 +7,16 @@ LOCKBOX turns a photograph into a short mystery. A player sweeps a light (the Gh
 
 ## Two ways to play
 - **Story**: three authored chapters about Mira (The Forgotten Room, The Lost Archive, The Last Hour) with bespoke animations and a daybreak finale.
-- **Creator Mode**: upload a photo, place up to six hotspots, write clues and a final letter, preview, save a draft and export a portable `.lockbox` file that anyone can open on the home screen.
+- **Creator Studio**: a no-code builder. Upload a photo, drag objects from the library (chest, notebook, key, letter, clocks, telescope, pictures), arrange them, choose their animation, connect them with items and conditions, write clues and a final letter, test with the Ghost Lens, preview, undo/redo, save a draft and export a portable `.lockbox` file that anyone can open on the home screen.
+- The three chapters double as editable templates that show what creators can build.
 
 ## Source of truth
 - `reference/LOCKBOX.html` is the approved art, motion and gameplay reference. Match it. Do not redesign screens, copy, timing or layout without the product owner's approval.
 - `docs/asset-pack/` holds the asset manifest, animation spec, audit and licence record.
 
 ## Scope rules
-- No backend, accounts, analytics, paid APIs or AI chat features.
-- Keep `.lockbox` schema version 1 compatible with files exported by the prototype.
+- No backend, accounts, payments, multiplayer, analytics, paid APIs, AI chat features or new story chapters.
+- Keep `.lockbox` version 1 files (including prototype exports) importable. Write version 1 whenever a mystery has no library objects; version 2 only adds `prop` and the `"asset"` animation.
+- Prefer one complete creator journey over more features: upload, place, connect, write, preview, export, import, solve.
 - Desktop and mobile browsers, keyboard and touch, and `prefers-reduced-motion` must all keep working.
 - Clearly separate working features from planned ones in every document.

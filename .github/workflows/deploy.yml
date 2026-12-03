@@ -29,6 +29,11 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+      - name: End-to-end tests (three chapters, Creator Studio acceptance, phone layout)
+        run: npm run e2e
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          E2E_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

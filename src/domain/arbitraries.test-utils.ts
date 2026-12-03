@@ -40,3 +40,24 @@ export const experience: fc.Arbitrary<Experience> = fc
       )
     })
   );
+
+import { ASSET_IDS } from "./library";
+import type { Prop } from "./types";
+
+export const prop: fc.Arbitrary<Prop> = fc.record({
+  asset: fc.constantFrom(...ASSET_IDS),
+  scale: fc.double({ min: 0.02, max: 1, noNaN: true }),
+  rotation: fc.integer({ min: -180, max: 180 }),
+  layer: fc.integer({ min: 0, max: 99 }),
+  visibility: fc.constantFrom("always" as const, "lens" as const)
+});
+
+/** A playable experience where some objects carry library artwork (schema version 2). */
+export const experienceWithProps: fc.Arbitrary<Experience> = experience.chain(base =>
+  fc.tuple(...base.clues.map(() => fc.option(prop, { nil: undefined }))).map(props => {
+    const clues = base.clues.map((clue, index) => (props[index] ? { ...clue, prop: props[index] } : clue));
+    const next: Experience = { ...base, clues };
+    next.version = clues.some(clue => clue.prop) ? 2 : 1;
+    return next;
+  })
+);

@@ -46,7 +46,7 @@ describe("availability", () => {
     expect(interactionProblem([clue("a", { after: "a" })])).toMatch(/existing object/);
     expect(interactionProblem([clue("a", { trigger: "ghost" })])).toMatch(/existing object/);
     expect(interactionProblem([clue("a", { initialState: "locked" })])).toMatch(/Set a requirement/);
-    expect(interactionProblem([clue("a", { initialState: "hidden" })])).toMatch(/cannot be reached/);
+    expect(interactionProblem([clue("a", { initialState: "hidden" })])).toMatch(/Nothing reveals/);
   });
 
   it("a chain of 'after' links is always solvable in order (property)", () => {

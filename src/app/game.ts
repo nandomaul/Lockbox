@@ -11,6 +11,8 @@ import { stageFactories } from "../engine/stages";
 import type { Play, PlayMode, StageVisuals } from "../engine/types";
 import { toSurface } from "../domain/geometry";
 import { StoryStore } from "../storage/story";
+import { PropStage } from "../engine/props";
+import { inventoryItems } from "../domain/interactions";
 
 export interface Runtime {
   screen: string;
@@ -54,9 +56,13 @@ export function createGame(): Game {
     onCollect: () => {},
     onGeometry: box => rt.stage?.resize("landing", box)
   });
+  let props: PropStage | null = null;
   rt.playerLens = new GhostLens($("player-lens"), {
     onCollect: id => recordClue(id),
-    onGeometry: box => rt.stage?.resize("player", box),
+    onGeometry: box => {
+      props?.resize(box);
+      rt.stage?.resize("player", box);
+    },
     canInspect: id => canInspectClue(id),
     isVisible: clue => {
       const play = rt.play;
@@ -74,6 +80,14 @@ export function createGame(): Game {
   });
   const stageContext = { landingLens: rt.landingLens, playerLens: rt.playerLens, ...ctx };
   const { landingLens, playerLens } = rt;
+  props = new PropStage(playerLens);
+  const propsVisible = (clue: Clue): boolean => {
+    const play = rt.play;
+    return !play || play.mode === "story" || availability(clue, play.experience.clues, play.found).visible;
+  };
+  const syncProps = (): void => {
+    if (rt.play) props!.sync(propsVisible, rt.play.found);
+  };
 
   function toast(message: string): void {
     const node = $("toast");
@@ -129,10 +143,13 @@ export function createGame(): Game {
     showScreen("player");
     playerLens.load(experience.image, experience.clues as { id: string; title: string; x: number; y: number }[], Boolean(chapter));
     playerLens.found = new Set(play.found);
+    props!.mount(experience.clues);
+    if (playerLens.box) props!.resize(playerLens.box);
     playerLens.paint();
     for (const clue of experience.clues) {
-      if (play.found.has(clue.id)) rt.stage?.discover(clue, { restoring: true });
+      if (play.found.has(clue.id) && !props!.discover(clue, true)) rt.stage?.discover(clue, { restoring: true });
     }
+    syncProps();
     syncEvidence();
     heading.focus({ preventScroll: true });
   }
@@ -176,6 +193,10 @@ export function createGame(): Game {
     $("reward-create").hidden = Boolean(chapter);
     $("open-lock").replaceChildren(icon(solved ? "open" : "lock"), make("span", "", solved ? "Read the letter" : "Open the lock"));
     $<HTMLButtonElement>("hint").disabled = allFound;
+    const items = inventoryItems(experience.clues, found);
+    const inventory = $("inventory");
+    inventory.hidden = !items.length;
+    $("inventory-list").replaceChildren(...items.map(item => make("li", "inventory-item", item)));
   }
 
   function canInspectClue(id: string): boolean {
@@ -191,6 +212,7 @@ export function createGame(): Game {
   function playInteraction(clue: Clue): void {
     const play = rt.play!;
     const settings = clue.interaction || interactionSettings();
+    if (props!.discover(clue)) return;
     if (settings.animation === "chapter" && hasChapterAnimation(clue.id, play.artChapter?.id)) {
       rt.stage?.discover(clue);
       return;
@@ -220,6 +242,7 @@ export function createGame(): Game {
       rt.story.save(play.chapter.id, play.found);
     } else {
       playInteraction(clue);
+      syncProps();
       playerLens.paint();
     }
     syncEvidence();

@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check the object library after editing it",
+      "description": "Runs the library, schema v2 and condition tests when the library definition or its artwork changes.",
+      "trigger": "PostFileSave",
+      "matcher": "(src/domain/library\\.ts|src/content/templates\\.ts|public/assets/library/.*)$",
+      "action": { "type": "command", "command": "npx vitest --run src/domain/studio.test.ts src/content 2>&1 | tail -15" }
+    }
+  ]
+}
