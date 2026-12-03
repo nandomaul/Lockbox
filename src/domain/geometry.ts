@@ -30,12 +30,15 @@ export const toSurface = (box: Box, point: Point): Point => ({
   y: box.y + point.y * box.height
 });
 
+/** Tolerance for floating-point error at the image edge. */
+const EDGE = 1e-9;
+
 /** Surface pixels to a normalised image point, or null outside the image. */
 export function toImage(box: Box, point: Point): Point | null {
   const x = (point.x - box.x) / box.width;
   const y = (point.y - box.y) / box.height;
-  if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return null;
-  return { x, y };
+  if (!(x >= -EDGE && x <= 1 + EDGE && y >= -EDGE && y <= 1 + EDGE)) return null;
+  return { x: clamp(x), y: clamp(y) };
 }
 
 export const isPosition = (value: unknown): value is number =>
