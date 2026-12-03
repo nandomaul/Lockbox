@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="96" viewBox="0 0 240 96">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d68f"/>
+      <stop offset=".45" stop-color="#c79a4a"/>
+      <stop offset="1" stop-color="#7a5726"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0c4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff0c4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#4f3815" stroke-width="2.2" stroke-linejoin="round">
+    <path fill="url(#brass)" fill-rule="evenodd" d="M48 12a36 36 0 1 1 0 72a36 36 0 0 1 0-72Zm0 15a21 21 0 1 0 0 42a21 21 0 0 0 0-42Z"/>
+    <path fill="url(#brass)" d="M82 40h146a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6h-8v20h-14V56h-10v14h-14V56H82Z"/>
+    <circle cx="48" cy="48" r="9" fill="none" stroke-width="1.6" opacity=".55"/>
+  </g>
+  <path d="M25 31a30 30 0 0 1 46 0" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 43.5h138" stroke="#fff3cc" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+</svg>
