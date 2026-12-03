@@ -20,6 +20,13 @@ export function propElement(clue: PlacedProp): HTMLElement {
   node.dataset.motion = asset.motion;
   const art = make("div", "scene-prop-art");
   art.style.aspectRatio = String(asset.aspect);
+  if (asset.ground) {
+    const shadow = make("span", "scene-prop-shadow");
+    shadow.style.left = ((1 - asset.ground.width) / 2) * 100 + "%";
+    shadow.style.width = asset.ground.width * 100 + "%";
+    shadow.style.top = asset.ground.y * 100 + "%";
+    art.append(shadow);
+  }
   for (const layer of asset.layers) {
     const image = make("img", "scene-prop-layer");
     image.src = assetUrl(layer.path);
@@ -44,6 +51,8 @@ export function placeProp(node: HTMLElement, clue: PlacedProp): void {
   node.style.width = clue.prop.scale * 100 + "%";
   node.style.zIndex = String(clue.prop.layer + 1);
   node.style.setProperty("--prop-rotation", clue.prop.rotation + "deg");
+  node.style.setProperty("--prop-brightness", String(clue.prop.brightness ?? 1));
+  node.classList.toggle("has-shadow", Boolean(clue.prop.shadow));
 }
 
 /** Jumps to the inspected pose (used when restoring progress and in reduced-motion mode). */

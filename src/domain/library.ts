@@ -30,6 +30,11 @@ export interface LibraryAsset {
   rewardItem?: string;
   /** Objects such as keys start hidden in the dark and only show under the Ghost Lens. */
   lensOnly?: boolean;
+  /**
+   * Where the object touches a surface, for its contact shadow: `y` is the contact line and `width`
+   * the shadow width, both as fractions of the object box. Absent for wall-hung objects.
+   */
+  ground?: { y: number; width: number };
 }
 
 const range = (count: number, path: (index: number) => string): string[] =>
@@ -42,7 +47,7 @@ const two = (value: number): string => String(value).padStart(2, "0");
  */
 export const LIBRARY: readonly LibraryAsset[] = [
   {
-    id: "lockbox", name: "Lockbox chest", category: "Containers", aspect: 520 / 333, scale: 0.3,
+    id: "lockbox", name: "Lockbox chest", category: "Containers", aspect: 520 / 333, scale: 0.3, ground: { y: 0.975, width: 0.94 },
     type: "open", motion: "sprite",
     layers: [{ path: "library/lockbox_01.webp", role: "base" }],
     frames: {
@@ -51,23 +56,23 @@ export const LIBRARY: readonly LibraryAsset[] = [
     }
   },
   {
-    id: "notebook", name: "Green notebook", category: "Containers", aspect: 420 / 188, scale: 0.22,
+    id: "notebook", name: "Green notebook", category: "Containers", aspect: 420 / 188, scale: 0.22, ground: { y: 0.95, width: 0.78 },
     type: "read", motion: "sprite",
     layers: [{ path: "library/book_01.webp", role: "base" }],
     frames: { paths: range(8, index => "library/book_" + two(index) + ".webp"), times: [0, 16, 100, 190, 290, 390, 490, 590] }
   },
   {
-    id: "brass-key", name: "Brass key", category: "Items", aspect: 240 / 96, scale: 0.08,
+    id: "brass-key", name: "Brass key", category: "Items", aspect: 240 / 96, scale: 0.08, ground: { y: 0.82, width: 0.92 },
     type: "collect", motion: "none", rewardItem: "Brass key", lensOnly: true,
     layers: [{ path: "library/brass_key.svg", role: "base" }]
   },
   {
-    id: "letter", name: "Blank letter", category: "Items", aspect: 592 / 356, scale: 0.16,
+    id: "letter", name: "Blank letter", category: "Items", aspect: 592 / 356, scale: 0.16, ground: { y: 0.94, width: 0.96 },
     type: "read", motion: "none",
     layers: [{ path: "shared/reusable/letter_front.webp", role: "base" }]
   },
   {
-    id: "document", name: "Archive document", category: "Items", aspect: 429 / 106, scale: 0.2,
+    id: "document", name: "Archive document", category: "Items", aspect: 429 / 106, scale: 0.2, ground: { y: 0.9, width: 0.96 },
     type: "read", motion: "none",
     layers: [{ path: "chapter-02/magnifier/archive_document.webp", role: "base" }]
   },
@@ -91,7 +96,7 @@ export const LIBRARY: readonly LibraryAsset[] = [
     ]
   },
   {
-    id: "magnifier", name: "Magnifier", category: "Instruments", aspect: 236 / 75, scale: 0.14,
+    id: "magnifier", name: "Magnifier", category: "Instruments", aspect: 236 / 75, scale: 0.14, ground: { y: 0.82, width: 0.92 },
     type: "reveal", motion: "none",
     layers: [
       { path: "chapter-02/magnifier/magnifier_body.webp", role: "base" },
@@ -99,7 +104,7 @@ export const LIBRARY: readonly LibraryAsset[] = [
     ]
   },
   {
-    id: "telescope", name: "Brass telescope", category: "Instruments", aspect: 373 / 556, scale: 0.13,
+    id: "telescope", name: "Brass telescope", category: "Instruments", aspect: 373 / 556, scale: 0.13, ground: { y: 0.985, width: 0.5 },
     type: "reveal", motion: "none",
     layers: [
       { path: "chapter-03/telescope/telescope_body.webp", role: "base" },
@@ -107,7 +112,7 @@ export const LIBRARY: readonly LibraryAsset[] = [
     ]
   },
   {
-    id: "photograph", name: "Framed photograph", category: "Pictures", aspect: 280 / 214, scale: 0.14,
+    id: "photograph", name: "Framed photograph", category: "Pictures", aspect: 280 / 214, scale: 0.14, ground: { y: 0.97, width: 0.82 },
     type: "reveal", motion: "swap",
     layers: [
       { path: "chapter-01/photograph/photograph_front.webp", role: "rest" },
