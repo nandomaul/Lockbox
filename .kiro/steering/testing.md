@@ -24,6 +24,9 @@ Current properties
 13. Undo and redo walk the recorded history in both directions within the limit.
 14. Arbitrary JSON in `prop` only raises `ExperienceError`.
 
+15. For random condition graphs and goals, an accepted mystery is always finishable (P15), and every finishable one with reasons for its locks is accepted (P16).
+16. Version 2 and 3 files round-trip with numberless objects and goals (P17).
+
 Regression
 - `src/content/chapters.test.ts` pins the chapter titles, combinations (731, 482, 619) and templates.
-- `npm run e2e` plays all three chapters, runs the Creator Studio acceptance scenario (photo → chest → hidden key → condition → secret → preview → export → import → solve) and checks the phone layout. Run it after any change to `src/engine` or `src/app`.
+- `npm run e2e` runs four suites: `story` (all three chapters), `template` (first-time journey on the ready-made mystery, unlock goal, export/import, legacy v1 import), `creator-studio` (photo → chest → hidden key → condition → secret → lock goal → preview → export → import → solve) and `mobile` (phone layout, bottom sheet, touch drag, undo, play animation). Run it after any change to `src/engine` or `src/app`.
