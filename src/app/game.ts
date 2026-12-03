@@ -3,6 +3,7 @@ import { chapterForImage } from "../content/plates";
 import { clamp } from "../domain/geometry";
 import { availability, hasChapterAnimation, interactionSettings, interactionTypes } from "../domain/interactions";
 import { evidenceCode, isCorrect, sanitizeDigit, turnDigit } from "../domain/lock";
+import { goalOf, lockClues, requirementsMet } from "../domain/goal";
 import type { Clue, Experience } from "../domain/types";
 import { $, icon, make, placeAt, reduced } from "../engine/dom";
 import { GhostLens } from "../engine/ghostLens";
@@ -173,11 +174,13 @@ export function createGame(): Game {
         const item = make("li");
         const exists = found.has(clue.id);
         const card = make(exists ? "button" : "div", "evidence-card" + (exists ? " is-found" : ""));
-        card.append(make("span", "", exists ? clue.digit : positionLabel(index)));
+        const mark = make("span", "", exists ? clue.digit : positionLabel(index));
+        if (exists && !clue.digit) mark.append(icon("check"));
+        card.append(mark);
         card.append(make("span", "evidence-full", exists ? clue.title : "Hidden"));
         if (exists) {
           (card as HTMLButtonElement).type = "button";
-          card.setAttribute("aria-label", "Evidence " + (index + 1) + ": " + clue.title + ", digit " + clue.digit);
+          card.setAttribute("aria-label", "Evidence " + (index + 1) + ": " + clue.title + (clue.digit ? ", digit " + clue.digit : ""));
           card.addEventListener("click", () => readClue(clue, index));
         }
         if (chapter) card.append(make("span", "evidence-short", exists ? chapter.sampleGuide.shortNames[clue.id] : "Hidden"));
@@ -185,14 +188,19 @@ export function createGame(): Game {
         return item;
       })
     );
+    const goal = goalOf(experience);
+    const ready = requirementsMet(experience, found);
     const allFound = found.size === experience.clues.length;
-    $<HTMLButtonElement>("open-lock").disabled = !allFound;
+    $<HTMLButtonElement>("open-lock").disabled = goal.mode === "lock" ? !ready : !solved;
     $("reward-heading").textContent = chapter?.sampleGuide.rewardHeading || "The letter inside";
     $("reward-status").textContent = chapter ? "Chapter complete" : "Mystery complete";
     $("continue-chapter").hidden = !chapter || !followingChapter(chapter);
     $("reward-create").hidden = Boolean(chapter);
-    $("open-lock").replaceChildren(icon(solved ? "open" : "lock"), make("span", "", solved ? "Read the letter" : "Open the lock"));
-    $<HTMLButtonElement>("hint").disabled = allFound;
+    $("open-lock").replaceChildren(
+      icon(solved ? "open" : goal.mode === "lock" ? "lock" : "letter"),
+      make("span", "", solved || goal.mode !== "lock" ? "Read the letter" : "Open the lock")
+    );
+    $<HTMLButtonElement>("hint").disabled = allFound || solved;
     const items = inventoryItems(experience.clues, found);
     const inventory = $("inventory");
     inventory.hidden = !items.length;
@@ -245,18 +253,36 @@ export function createGame(): Game {
       syncProps();
       playerLens.paint();
     }
-    syncEvidence();
-    const message = clue.title + " · Digit " + (index + 1) + " is " + clue.digit + ".";
+    const numbered = lockClues(play.experience.clues);
+    const position = numbered.indexOf(clue);
+    const goal = goalOf(play.experience);
+    const ready = requirementsMet(play.experience, play.found);
+    const message = clue.digit
+      ? clue.title + " · Digit " + (position + 1) + " is " + clue.digit + "."
+      : clue.title + " found.";
     const item = clue.interaction?.rewardItem.trim();
-    const allFound = play.found.size === play.experience.clues.length;
-    $("player-feedback").textContent = message + (item ? " Item collected: " + item + "." : "") + (allFound ? " The lock is ready." : "");
+    const next = !ready ? "" : goal.mode === "lock" ? " The lock is ready." : " The mystery is solved.";
+    if (ready && goal.mode !== "lock" && !play.solved) play.solved = true;
+    syncEvidence();
+    $("player-feedback").textContent = message + (item ? " Item collected: " + item + "." : "") + next;
+    if (play.solved && goal.mode !== "lock") {
+      // Let the object's animation play before the final letter appears.
+      setTimeout(() => {
+        if (rt.play === play && rt.screen === "player") showReward(play);
+      }, reduced.matches ? 0 : 1100);
+    } else if (!play.chapter && !clue.digit && clue.text.trim()) {
+      // An object without a number delivers its message straight away.
+      readClue(clue, index);
+    }
   }
 
   function readClue(clue: Clue, index: number): void {
     $("note-position").textContent = "Evidence " + positionLabel(index);
     $("note-heading").textContent = clue.title;
     $("note-text").textContent = clue.text;
-    $("note-digit").textContent = "Position " + (index + 1) + " · Digit " + clue.digit;
+    const position = lockClues(rt.play!.experience.clues).indexOf(clue);
+    $("note-digit").textContent = clue.digit ? "Lock position " + (position + 1) + " · Digit " + clue.digit : "";
+    $("note-digit").hidden = !clue.digit;
     evidenceNote.showModal();
   }
 
@@ -278,7 +304,7 @@ export function createGame(): Game {
 
   function buildDials(): void {
     const play = rt.play!;
-    const count = play.experience.clues.length;
+    const count = lockClues(play.experience.clues).length;
     $("lock-dials").style.setProperty("--dial-count", String(count));
     $("lock-dials").replaceChildren(
       ...Array.from({ length: count }, (_, index) => {
@@ -343,10 +369,10 @@ export function createGame(): Game {
   $("lock-form").addEventListener("submit", event => {
     event.preventDefault();
     const play = rt.play;
-    if (!play || play.solved || play.found.size !== play.experience.clues.length) return;
+    if (!play || play.solved || !requirementsMet(play.experience, play.found)) return;
     const entered = dials().map(input => input.value || "0").join("");
     play.combination = entered;
-    if (!isCorrect(entered, play.experience.clues)) {
+    if (!isCorrect(entered, lockClues(play.experience.clues))) {
       $("lock-feedback").textContent = "The lock held. Check the order and try again.";
       const plate = $("lock-plate");
       plate.classList.remove("is-wrong");
@@ -366,6 +392,12 @@ export function createGame(): Game {
     } else if (play.experience.clues.some(clue => clue.id === "clock" && clue.interaction?.animation === "chapter")) {
       rt.stage?.complete?.();
     }
+    showReward(play);
+  });
+
+  /** Shows the final letter in the lock dialog. */
+  function showReward(play: Play): void {
+    if (evidenceNote.open) evidenceNote.close();
     $("reward-text").textContent = play.experience.reward;
     $("reward-create").textContent = play.mode === "preview" ? "Back to editor" : "Create Mystery";
     $("lock-entry").hidden = true;
@@ -374,7 +406,9 @@ export function createGame(): Game {
     $("reward-heading").focus({ preventScroll: true });
     $("player-feedback").textContent = "Mystery complete. The letter is yours.";
     syncEvidence();
-  });
+    if (!lock.open) lock.showModal();
+    $("reward-heading").focus({ preventScroll: true });
+  }
 
   $("close-lock").addEventListener("click", () => lock.close());
   $("close-note").addEventListener("click", () => evidenceNote.close());
