@@ -52,3 +52,38 @@ This document records what happened. Where something is planned rather than done
 | Export chapter sample and re-import keeps chapter art | Pass |
 
 Not yet verified: real iOS and Android devices, Safari and Firefox.
+
+# P1: Creator Studio
+
+## What Kiro did
+1. **Spec.** Wrote `.kiro/specs/creator-studio/`: requirements, a design with the version 2 schema and properties P9–P14, and tasks. It also updated the `product`, `tech`, `conventions` and `testing` steering files and added two hooks:
+   - `library-integrity-on-save.json` runs the library and schema tests when the library or its artwork changes.
+   - `e2e-reminder-on-engine-save.json` asks for the browser suites after engine or controller edits.
+2. **Assets.** Measured every production asset from the manifest (size, alpha, pivots). It cropped the chest and notebook frame sequences to their alpha bounds and downscaled them: 12 chest frames went from about 4.8 MB to 290 KB. It authored the brass key as a vector and defined 12 library objects using existing files.
+3. **Implementation.**
+   - schema version 2 with version selection
+   - `PropStage`, which renders objects in the dimmed and lit layers of the Ghost Lens
+   - object animations
+   - inventory
+   - a validator with named cycles
+   - undo history
+   - templates
+   - the studio controller (library, drag/resize/rotate, condition inspector, links, test light, guide)
+4. **Tests.** Wrote unit and property tests, and browser suites that now live in the repository (`e2e/`) and run in CI.
+
+## What the tests caught
+- **Problem order.** With a title still missing, the studio reported "Add a mystery title" instead of the circular condition the creator had just made. `draftProblem` now reports broken conditions first.
+- **A test bug, not an app bug.** The acceptance script picked objects by matching text. "Brass key" also appears in the chest's condition summary ("Locked until the player carries “Brass key”"), so the script selected the wrong object. Objects are now matched by title.
+- **Intended behaviour changes.** Three P0 tests changed for documented reasons: version 2 is now valid, unreachable loops are reported as named cycles, and condition problems come before missing text.
+
+## Results recorded for this branch
+| Check | Result |
+| --- | --- |
+| `npm test` | 89 tests in 8 files passed (P0: 52) |
+| `npm run build` | type check and build pass |
+| `npm run e2e`, served at `/` and at `/Lockbox/` | 3 suites, 66 checks passed, no console errors or failed requests |
+| `story` suite | All three chapters, wrong then right codes (731, 482, 619), the Observatory clock-first rule, finale, saved progress |
+| `creator-studio` suite | Acceptance scenario, run in preview and again after export and import |
+| `mobile` suite | 390×844 touch with reduced motion: chapter 1 taps, tap to add, finger drag, undo, no horizontal scroll |
+
+The browser runs used headless Chromium in the Kiro sandbox. Real iOS and Android devices, Safari and Firefox have not been tested yet.

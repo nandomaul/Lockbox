@@ -19,3 +19,11 @@ Current properties
 8. Lock dials wrap correctly; only the exact combination opens the lock.
 9. Story progress survives save and reload; completed chapters stay completed.
 10. Photo downscaling never upscales and preserves aspect ratio within rounding.
+11. `.lockbox` version 2 round-trips with random library objects; the written version is 2 exactly when an object has a prop.
+12. The condition validator agrees with a simulated player: it never accepts an unfinishable mystery, and it accepts every finishable one whose locked objects have a requirement.
+13. Undo and redo walk the recorded history in both directions within the limit.
+14. Arbitrary JSON in `prop` only raises `ExperienceError`.
+
+Regression
+- `src/content/chapters.test.ts` pins the chapter titles, combinations (731, 482, 619) and templates.
+- `npm run e2e` plays all three chapters, runs the Creator Studio acceptance scenario (photo → chest → hidden key → condition → secret → preview → export → import → solve) and checks the phone layout. Run it after any change to `src/engine` or `src/app`.

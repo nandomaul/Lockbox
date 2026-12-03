@@ -29,11 +29,18 @@ There are two stacked copies of the scene. The bottom copy is dimmed. The top co
 ## Chapters as stage factories
 Each chapter is a `StageFactory(chapter, ctx)` that returns `StageVisuals` with `resize`, `show`, `open`, `aim`, `discover`, and optionally `canInspect` and `complete`. Adding a chapter means adding data to `content/chapters.data.json` and registering a factory in `engine/stages/index.ts`.
 
+## Creator Studio
+- **Library** (`domain/library.ts`). Each object lists its layers with a role: `base`, `rest`, `revealed`, `hour`, `minute`, `disk` or `overlay`, plus an optional frame sequence and default behaviour. The data is pure, and URLs are added in `content/library.ts`.
+- **Objects in the player** (`engine/props.ts`). `PropStage` adds a dimmed layer after the dimmed photo and a lit layer, masked by the same `--beam` gradient, after the lit photo. Objects drawn in both layers light up exactly like the photo. Lens-only objects exist only in the lit layer. `playProp` runs frame sequences on their recorded timings, or adds `is-revealed` so CSS swaps layers, turns clock hands, rotates the dial or fades in overlays.
+- **Editor** (`app/creator.ts`). It uses the same `propElement` and `placeProp` as the player, so the canvas and the game cannot drift apart. Dragging, resizing and rotating are done with pointer capture. Library drops use HTML5 drag and drop, and tapping a tile adds the object. An SVG overlay draws dependency links. The undo history is the pure `domain/history.ts`.
+- **Validation** (`domain/interactions.ts`). `dependencies` → `reachableOrder` → named cycle, preceded by static checks for missing items and objects that nothing reveals. Property tests compare it with a simulated player.
+
 ## Files and storage
-- `.lockbox` files are untrusted input. `parseExperience` validates every field and returns a clean copy. Only `data:image/(webp|jpeg|png)` images are accepted.
+- `.lockbox` files are untrusted input. `parseExperience` validates every field and returns a clean copy. Only `data:image/(webp|jpeg|png)` images are accepted. Version 2 props must name a library asset and stay within size, angle and layer limits.
+- `serializeExperience` writes version 1 unless a library object is used.
 - Export always embeds the image. A draft built on a chapter sample keeps a plate URL while editing and is converted to a data URL on export.
 - On import, `content/plates.ts` recognises the chapter plates by their bytes, so sample-based files replay with the chapter's own animations.
 - Story progress is stored in `localStorage` under `lockbox.story.v1`, and the draft in IndexedDB (`lockbox` database). Both degrade gracefully when storage is blocked.
 
 ## Deployment
-`.github/workflows/deploy.yml` installs, tests and builds with `VITE_BASE=/<repo>/`, then publishes `dist/` to GitHub Pages on every push to `main`.
+`.github/workflows/deploy.yml` installs, runs unit tests, builds with `VITE_BASE=/<repo>/`, runs the browser suites against that build with the runner's Chrome, then publishes `dist/` to GitHub Pages on every push to `main`. Pull requests run everything except the deploy.

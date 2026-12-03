@@ -13,16 +13,21 @@ Built for **Kiroween 2026** (Costume Contest).
 - **Story mode.** There are three chapters of Mira's story: *The Forgotten Room*, *The Lost Archive* and *The Last Hour*. Each has its own entrance, object animations, rain on the windows and a daybreak finale. Progress is saved in the browser and resumes where you left off.
 - **Ghost Lens.** You can steer the light with a mouse, touch or the arrow keys. A Hint button guides the light to the next clue.
 - **Combination lock.** There is one dial per clue. You can type, paste, use the arrow keys or the dial buttons.
-- **Creator Mode.** You can:
-  - upload a photo (orientation fixed, resized to 1920 px, metadata removed)
-  - place up to six hotspots and write each clue with its digit
-  - set conditions between objects (locked until, hidden until revealed, required items)
-  - write the final letter, preview it, save a draft and export a `.lockbox` file
+- **Creator Studio.** A no-code builder for your own mystery:
+  - upload a photo (orientation fixed, resized to 1920 px, metadata removed), or start from a template: blank or any of the three chapters
+  - drag objects from the library onto the photo: lockbox chest, green notebook, brass key, letter, archive document, wall clock, observatory clock, magnifier, telescope, framed photograph, floor plan, star chart
+  - move, resize, rotate and layer them by mouse, touch or keyboard
+  - pick each object's animation (its own animation, such as the chest lid opening, or a generic motion)
+  - connect objects without code: an object gives an item, another unlocks with it, waits for another object, starts hidden until revealed, or shows only under the Ghost Lens
+  - see the links on the canvas, get a plain-language summary per object, and get a clear message when a mystery cannot be finished (circular conditions, missing items, objects nothing reveals)
+  - test the Ghost Lens on the canvas, preview the real game, undo and redo every change, save a draft and export a `.lockbox` file
+  - follow a first-time guide that ticks off each step
+- **Inventory.** Items the player collects (such as the brass key) are listed under the evidence, and collected objects leave the scene.
 - **Open File.** Anyone can open a `.lockbox` file from the home screen. Files exported by the original HTML prototype also work.
 - **Accessibility.** The app supports keyboard play, accessible labels and `prefers-reduced-motion`. It has no horizontal scrolling at phone width.
 
 ## Not included
-There are no accounts, cloud sharing, multi-room mysteries or audio. A `.lockbox` file stores its answers in plain text, so the lock is a game mechanic, not a way to keep secrets safe.
+There are no accounts, cloud sharing, multiplayer, multi-room mysteries or audio. A mystery holds up to six objects, and every object adds one lock digit. A `.lockbox` file stores its answers in plain text, so the lock is a game mechanic, not a way to keep secrets safe.
 
 ## Run locally
 ```bash
@@ -30,6 +35,7 @@ npm install
 npm run dev      # http://localhost:5173
 npm test         # unit and property-based tests
 npm run build    # type check and production build in dist/
+npm run e2e      # browser suites against dist/ (set CHROME_PATH to Chrome or Chromium)
 ```
 Requires Node.js 20 or newer.
 
@@ -42,6 +48,7 @@ src/
   content/   chapter data and asset URLs
   storage/   localStorage progress, IndexedDB drafts
   ui/        React markup for each screen
+e2e/         browser suites: three chapters, Creator Studio acceptance, phone layout
   styles/    approved stylesheet
 public/assets/     production artwork and fonts
 reference/         approved HTML prototype (design source)
@@ -50,7 +57,12 @@ docs/              architecture, Kiro usage, asset pack documentation
 ```
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together.
 
-## `.lockbox` file format (version 1)
+## Screenshots
+| Creator Studio | Test light | Player with placed objects |
+| --- | --- | --- |
+| ![Creator Studio](docs/screenshots/creator-studio.webp) | ![Test light](docs/screenshots/creator-test-light.webp) | ![Player](docs/screenshots/player-props.webp) |
+
+## `.lockbox` file format
 ```json
 {
   "version": 1,
@@ -69,6 +81,12 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit togethe
 }
 ```
 Positions are fractions of the image width and height, so hotspots stay attached at any screen size. The lock combination is the clue digits in order.
+
+**Version 2** adds an optional `prop` to a clue when it uses a library object, and the `"asset"` animation:
+```json
+"prop": { "asset": "lockbox", "scale": 0.3, "rotation": 0, "layer": 0, "visibility": "always" }
+```
+`scale` is the object's width as a fraction of the photo width. `visibility: "lens"` hides the object until the Ghost Lens passes over it. Mysteries without library objects are still written as version 1, and every version 1 file still opens.
 
 ## Built with Kiro
 [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) explains how specs, steering, hooks and property-based tests were used.
