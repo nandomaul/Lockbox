@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-This MIT licence covers the application source code. It does not cover:
-
-- Fonts in public/assets/shared/fonts/ (Cormorant Garamond, Inter, IBM Plex
-  Mono), which remain under the SIL Open Font License 1.1. See the OFL texts
-  alongside the font files.
-- Project artwork in public/assets/ and docs/asset-pack/. See
-  docs/asset-pack/ASSET-LICENSES.md and NOTICE.md for origin and terms.
