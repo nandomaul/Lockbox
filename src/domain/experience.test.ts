@@ -67,7 +67,7 @@ describe("parseExperience", () => {
   it.each([
     ["remote image URL", { image: "https://example.com/a.png" }],
     ["SVG image", { image: "data:image/svg+xml;base64,PHN2Zz4=" }],
-    ["unknown schema version 3", { version: 3 }],
+    ["unknown schema version 4", { version: 4 }],
     ["title over 70 characters", { title: "x".repeat(71) }],
     ["more than six clues", { clues: Array.from({ length: 7 }, (_, i) => ({ id: "c" + i, x: 0.5, y: 0.5, title: "t", text: "", digit: "1" })) }],
     ["empty reward", { reward: " " }]
@@ -114,7 +114,7 @@ describe("draftProblem", () => {
     const draft = parseExperience(valid());
     draft.clues[1].x = null;
     draft.title = "";
-    expect(draftProblem(draft)).toMatch(/Place each clue/);
+    expect(draftProblem(draft)).toMatch(/Place each object/);
     draft.clues[1].x = 0.5;
     expect(draftProblem(draft)).toMatch(/title/);
   });

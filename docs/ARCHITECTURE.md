@@ -35,6 +35,14 @@ Each chapter is a `StageFactory(chapter, ctx)` that returns `StageVisuals` with 
 - **Editor** (`app/creator.ts`). It uses the same `propElement` and `placeProp` as the player, so the canvas and the game cannot drift apart. Dragging, resizing and rotating are done with pointer capture. Library drops use HTML5 drag and drop, and tapping a tile adds the object. An SVG overlay draws dependency links. The undo history is the pure `domain/history.ts`.
 - **Validation** (`domain/interactions.ts`). `dependencies` → `reachableOrder` → named cycle, preceded by static checks for missing items and objects that nothing reveals. Property tests compare it with a simulated player.
 
+## Goals (P2)
+`domain/goal.ts` decides what finishing means.
+- `lockClues` gives the numbered objects that build the lock.
+- `requiredIds` gives what must be found: numbered objects for the lock, the listed or all objects for "find", or the final object for "open the final object".
+- `goalProblem` checks that the goal exists and can be reached through `reachableOrder`.
+
+The player enables the lock once the numbered objects are found. For the other goals, it marks the mystery solved and shows the final letter after the object's animation. The chapters use the lock with every object numbered, so their behaviour is unchanged.
+
 ## Files and storage
 - `.lockbox` files are untrusted input. `parseExperience` validates every field and returns a clean copy. Only `data:image/(webp|jpeg|png)` images are accepted. Version 2 props must name a library asset and stay within size, angle and layer limits.
 - `serializeExperience` writes version 1 unless a library object is used.

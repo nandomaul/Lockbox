@@ -63,6 +63,10 @@ export interface Prop {
   layer: number;
   /** "lens": only visible inside the Ghost Lens beam. */
   visibility: "always" | "lens";
+  /** Soft contact shadow under the object so it sits on the photo. */
+  shadow?: boolean;
+  /** Brightness multiplier to match the photo's lighting, 0.4..1.6 (1 = unchanged). */
+  brightness?: number;
 }
 
 export interface Clue {
@@ -72,7 +76,7 @@ export interface Clue {
   y: number | null;
   title: string;
   text: string;
-  /** Single digit "0".."9" (empty only in drafts). */
+  /** Single digit "0".."9" for the combination lock. Empty means the object holds no number (version 3). */
   digit: string;
   interaction: Interaction;
   /** Optional placed artwork (version 2 only). */
@@ -80,17 +84,31 @@ export interface Clue {
 }
 
 /**
+ * How the player wins.
+ * - lock: enter every numbered object's digit into the combination lock (the original rule).
+ * - discover: find every object listed in `required` (all objects when the list is empty).
+ * - unlock: inspect the `target` object, usually a locked box.
+ */
+export type Goal =
+  | { mode: "lock" }
+  | { mode: "discover"; required: string[] }
+  | { mode: "unlock"; target: string };
+
+/**
  * The portable `.lockbox` file. Version 1 is the original hotspot format.
  * Version 2 adds optional `prop` artwork on clues and the "asset" animation.
+ * Version 3 adds `goal` and objects without a number.
  */
 export interface Experience {
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   title: string;
   opening: string;
   reward: string;
   /** Data URL (portable) or a registered chapter plate URL (in-app only). */
   image: string;
   clues: Clue[];
+  /** Absent means the combination lock. */
+  goal?: Goal;
 }
 
 export interface PlacedClue extends Clue {

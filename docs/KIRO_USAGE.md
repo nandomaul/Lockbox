@@ -87,3 +87,40 @@ Not yet verified: real iOS and Android devices, Safari and Firefox.
 | `mobile` suite | 390×844 touch with reduced motion: chapter 1 taps, tap to add, finger drag, undo, no horizontal scroll |
 
 The browser runs used headless Chromium in the Kiro sandbox. Real iOS and Android devices, Safari and Firefox have not been tested yet.
+
+# P2: Final product polish
+
+## What Kiro did
+1. **Spec and records.** Wrote `.kiro/specs/final-polish/` (requirements, design with schema version 3 and properties P15–P17, tasks). Updated the `product`, `conventions` and `testing` steering files.
+2. **Before screenshots.** Captured the P1 studio and player at desktop and phone size before changing anything. They are in `docs/screenshots/before-p2/`.
+3. **Flexible gameplay.**
+   - `domain/goal.ts` with three ways to win.
+   - Objects without a number, which messages, items, reveals and final objects need.
+   - Schema version 3, written only when needed.
+   - Player auto-finish for the non-lock goals.
+4. **Studio UX.**
+   - The object tray moved above the canvas.
+   - The canvas became the widest column, with a sticky toolbar.
+   - The inspector is split into collapsible sections in plain language.
+   - Added "Play animation", touch-only hints and a phone bottom sheet.
+5. **Visual quality.** Added contact shadows and a brightness control for library objects. Built the ready-made template *A Gift in the Archive* from existing assets and tuned its object positions against browser screenshots.
+6. **First-time journey.** The studio opens on the template, with a four-step guide whose buttons do each step. Share uses the system share sheet where files can be shared.
+
+## What the tests caught
+- **A real UX bug.** After typing in a field, the first click on another object in the list did nothing. The field's blur fired `change`, which rebuilt the list between the mouse press and release. The `creator-studio` browser suite caught it. Rows are now updated in place, and the conventions steering file records the rule.
+- **A test-data edge case.** `parseGoal` rejected a list with a duplicate id, because it compared the raw length with the number of objects. It now removes duplicates first.
+- **Intended changes.** Some P1 test wording was updated, and the P1 acceptance suite now starts from a blank mystery and chooses the combination lock explicitly, so it keeps covering the legacy lock path.
+
+## Results recorded for this branch
+| Check | Result |
+| --- | --- |
+| `npm test` | 111 tests in 9 files passed, 3 consecutive runs (P1: 89) |
+| `npm run build` | type check and build pass |
+| `npm run e2e` served at `/` | 4 suites, 109 checks passed, no console errors or failed requests |
+| `npm run e2e` served at `/Lockbox/` | 4 suites, 109 checks passed |
+| `story` | All three chapters, codes 731, 482 and 619, finale and saved progress unchanged |
+| `template` | First-time journey, unlock goal without numbers, export as version 3, import and finish, legacy version 1 import with lock 59 |
+| `creator-studio` | P1 acceptance scenario on the combination-lock path |
+| `mobile` | Canvas before list, collapsed sheet, half-height open sheet with the scene visible, touch hints, finger drag, undo, play animation |
+
+Not yet tested: real iOS and Android devices, Safari, Firefox, and the share sheet (headless Chromium cannot share files, so the Share button stays hidden there).

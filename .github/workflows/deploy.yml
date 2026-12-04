@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-      - name: End-to-end tests (three chapters, Creator Studio acceptance, phone layout)
+      - name: End-to-end tests (chapters, ready-made template, Creator Studio, phone)
         run: npm run e2e
         env:
           CHROME_PATH: /usr/bin/google-chrome

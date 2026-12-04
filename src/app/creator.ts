@@ -1,19 +1,24 @@
 import { chapters } from "../content/chapters";
 import { LIBRARY, preloadAsset, thumbnailUrl } from "../content/library";
 import { chapterForImage } from "../content/plates";
-import { blankTemplate, chapterTemplate, newClueId, objectFromAsset, TEMPLATE_BLANK, templateOptions } from "../content/templates";
-import { draftProblem, MAX_CLUES, MAX_LAYER, MAX_PROP_SCALE, MIN_PROP_SCALE } from "../domain/experience";
+import {
+  blankTemplate, chapterTemplate, newClueId, objectFromAsset, showcaseTemplate, TEMPLATE_BLANK, TEMPLATE_SHOWCASE, templateOptions
+} from "../content/templates";
+import {
+  draftProblem, MAX_BRIGHTNESS, MAX_CLUES, MAX_LAYER, MAX_PROP_SCALE, MIN_BRIGHTNESS, MIN_PROP_SCALE
+} from "../domain/experience";
+import { goalOf, lockClues } from "../domain/goal";
 import { clamp, isPlaced, toImage, toSurface } from "../domain/geometry";
 import { canRedo, canUndo, createHistory, record, redo, undo, type History } from "../domain/history";
 import {
   dependencies, hasChapterAnimation, interactionSettings, interactionTypes, motionPresets, reachableOrder
 } from "../domain/interactions";
 import { libraryAsset } from "../domain/library";
-import type { Box, Clue, Experience, Interaction, Point } from "../domain/types";
+import type { Box, Clue, Experience, Goal, Interaction, Point } from "../domain/types";
 import { $, arrows, icon, imageBox, localPointer, make, placeAt } from "../engine/dom";
-import { hasProp, placeProp, propElement, type PlacedProp } from "../engine/props";
+import { hasProp, placeProp, playProp, propElement, type PlacedProp } from "../engine/props";
 import { loadDraft, saveDraft } from "../storage/drafts";
-import { downloadExperience, preparePhoto, readExperienceFile, restoreDraft } from "./files";
+import { canShareFiles, downloadExperience, preparePhoto, readExperienceFile, restoreDraft, shareExperience } from "./files";
 import type { Game } from "./game";
 
 interface Setup {
@@ -27,6 +32,8 @@ interface Setup {
   testing: boolean;
   /** The creator picked a template or uploaded a photo (onboarding step 1). */
   sceneChosen: boolean;
+  /** The creator edited a message or the final letter (onboarding step 2). */
+  secretEdited: boolean;
 }
 
 type DragMode = "move" | "resize" | "rotate";
@@ -47,10 +54,15 @@ const positionLabel = (index: number): string => String(index + 1).padStart(2, "
 const quote = (text: string): string => "“" + (text.trim() || "Untitled object") + "”";
 
 /** Undo snapshots share the (large, immutable) image string and copy everything else. */
-const snapshot = (draft: Experience): Experience => ({ ...draft, clues: structuredClone(draft.clues) });
+const snapshot = (draft: Experience): Experience => {
+  const copy: Experience = { ...draft, clues: structuredClone(draft.clues) };
+  if (draft.goal) copy.goal = structuredClone(draft.goal);
+  return copy;
+};
 const sameDraft = (a: Experience, b: Experience): boolean =>
   a.image === b.image && a.title === b.title && a.opening === b.opening && a.reward === b.reward &&
-  JSON.stringify(a.clues) === JSON.stringify(b.clues);
+  JSON.stringify(a.goal ?? null) === JSON.stringify(b.goal ?? null) && JSON.stringify(a.clues) === JSON.stringify(b.clues);
+const mobile = matchMedia("(max-width: 720px)");
 
 /** Creator Studio: photo, object library, placement, conditions, preview, undo, export and import. */
 export function createCreator(game: Game): { show(): void } {
@@ -58,11 +70,12 @@ export function createCreator(game: Game): { show(): void } {
   const editorPhoto = $<HTMLImageElement>("editor-photo");
   const propsWorld = $("editor-props");
   const links = $("editor-links") as unknown as SVGSVGElement;
-  const initialDraft = chapterTemplate(chapters[0]);
+  const initialDraft = showcaseTemplate();
   const setup: Setup = {
-    draft: initialDraft, selected: initialDraft.clues[0].id, changed: false, placing: false, point: null,
-    previewed: false, exported: false, testing: false, sceneChosen: false
+    draft: initialDraft, selected: "gift-chest", changed: false, placing: false, point: null,
+    previewed: false, exported: false, testing: false, sceneChosen: false, secretEdited: false
   };
+  const sharing = canShareFiles();
   let history: History<Experience> = createHistory(snapshot(initialDraft));
   let drag: Drag | null = null;
 
@@ -109,11 +122,13 @@ export function createCreator(game: Game): { show(): void } {
     $("draft-name").textContent = setup.draft.title.trim() || "Untitled mystery";
     $<HTMLButtonElement>("preview-experience").disabled = Boolean(problem);
     $<HTMLButtonElement>("export-experience").disabled = Boolean(problem);
+    $("share-experience").hidden = !sharing;
+    $<HTMLButtonElement>("share-experience").disabled = Boolean(problem);
     $<HTMLButtonElement>("add-clue").disabled = setup.draft.clues.length >= MAX_CLUES;
     for (const button of $("asset-library").querySelectorAll("button")) {
       (button as HTMLButtonElement).disabled = setup.draft.clues.length >= MAX_CLUES;
     }
-    $<HTMLButtonElement>("place-clue").disabled = !activeClue() || Boolean(activeClue()?.prop);
+    $("place-clue").hidden = !activeClue() || Boolean(activeClue()?.prop);
     const status = $("draft-feedback");
     if (message !== undefined || problem || status.dataset.problem === "true") {
       status.dataset.problem = String(Boolean(problem));
@@ -125,25 +140,51 @@ export function createCreator(game: Game): { show(): void } {
 
   // Onboarding
 
+  /** The final object, or the first object with a message: where a beginner writes the secret. */
+  function secretObject(): Clue | undefined {
+    const goal = goalOf(setup.draft);
+    const clues = setup.draft.clues;
+    return (goal.mode === "unlock" ? clues.find(clue => clue.id === goal.target) : undefined) ??
+      clues.find(clue => clue.text.trim()) ?? clues[0];
+  }
+
+  function guideAction(label: string, action: string, primary = false): HTMLButtonElement {
+    const button = make("button", "button " + (primary ? "button-brass" : "button-studio") + " guide-action", label);
+    button.type = "button";
+    button.dataset.guide = action;
+    return button;
+  }
+
   function renderGuide(): void {
     const { draft } = setup;
-    const steps: [string, boolean][] = [
-      ["Upload your photo, or pick a template", draft.image.startsWith("data:") || setup.sceneChosen],
-      ["Drag objects from the library onto the photo", draft.clues.some(clue => clue.prop || isPlaced(clue))],
-      ["Connect them: a key that unlocks a box, an object that reveals another", draft.clues.some(clue => {
-        const i = clue.interaction;
-        return Boolean(i.after || i.requiredItem.trim() || i.trigger || i.initialState === "hidden");
-      })],
-      ["Write a secret message in an object and a final letter", Boolean(draft.title.trim() && draft.reward.trim())],
-      ["Preview and solve it yourself", setup.previewed],
-      ["Export the .lockbox file and share it", setup.exported]
+    const loaded = draft.clues.length > 0 || setup.sceneChosen;
+    const steps: { title: string; done: boolean; actions: HTMLButtonElement[] }[] = [
+      {
+        title: loaded ? "A ready-made mystery is on the canvas" : "Start with a ready-made mystery",
+        done: loaded,
+        actions: loaded
+          ? [guideAction("Use my photo", "photo")]
+          : [guideAction("Use the ready-made mystery", "template", true), guideAction("Use my photo", "photo")]
+      },
+      { title: "Write your secret message", done: setup.secretEdited, actions: [guideAction("Edit the secret", "secret", loaded && !setup.secretEdited)] },
+      { title: "Play it yourself", done: setup.previewed, actions: [guideAction("Play preview", "preview", setup.secretEdited && !setup.previewed)] },
+      { title: "Share the .lockbox file", done: setup.exported, actions: [guideAction(sharing ? "Share" : "Export file", sharing ? "share" : "export", setup.previewed && !setup.exported)] }
     ];
-    $("guide-steps").replaceChildren(...steps.map(([text, done], index) => {
-      const item = make("li", done ? "is-done" : "");
-      const mark = make("span", "guide-step-mark", done ? undefined : String(index + 1));
-      if (done) mark.append(icon("check"));
-      item.append(mark, make("span", "", text));
-      item.setAttribute("aria-label", text + (done ? ", done" : ""));
+    const problem = Boolean(draftProblem(draft));
+    $("guide-steps").replaceChildren(...steps.map((step, index) => {
+      const item = make("li", step.done ? "is-done" : "");
+      const mark = make("span", "guide-step-mark", step.done ? undefined : String(index + 1));
+      if (step.done) mark.append(icon("check"));
+      const body = make("span", "guide-step-body");
+      body.append(make("span", "guide-step-title", step.title));
+      const row = make("span", "guide-step-actions");
+      for (const button of step.actions) {
+        if (["preview", "export", "share"].includes(button.dataset.guide!)) button.disabled = problem;
+        row.append(button);
+      }
+      body.append(row);
+      item.append(mark, body);
+      item.setAttribute("aria-label", "Step " + (index + 1) + ": " + step.title + (step.done ? ", done" : ""));
       return item;
     }));
   }
@@ -224,7 +265,7 @@ export function createCreator(game: Game): { show(): void } {
       if (!isPlaced(clue) || clue.prop) return [];
       const pin = make("button", "editor-pin", positionLabel(index));
       pin.type = "button";
-      pin.setAttribute("aria-label", "Select hotspot " + (index + 1));
+      pin.setAttribute("aria-label", "Select spot " + (index + 1));
       pin.setAttribute("aria-pressed", String(clue.id === setup.selected));
       pin.addEventListener("click", () => selectEditor(clue.id));
       placeAt(pin, toSurface(rect, clue));
@@ -237,6 +278,11 @@ export function createCreator(game: Game): { show(): void } {
     const i = clue.interaction;
     const clues = setup.draft.clues;
     const parts: string[] = [];
+    const goal = goalOf(setup.draft);
+    if (goal.mode === "unlock" && goal.target === clue.id) parts.push("Opening it solves the mystery.");
+    if (goal.mode === "discover" && goal.required.includes(clue.id)) parts.push("Needed to finish.");
+    if (clue.digit) parts.push("Holds the number " + clue.digit + ".");
+    if (clue.text.trim() && !clue.digit) parts.push("Shows a message.");
     if (i.initialState === "hidden") {
       const by = clues.filter(item => item.interaction.trigger === clue.id).map(item => quote(item.title));
       parts.push(by.length ? "Hidden until " + by.join(" or ") + " is inspected." : "Hidden, and nothing reveals it yet.");
@@ -249,26 +295,45 @@ export function createCreator(game: Game): { show(): void } {
     return parts;
   }
 
+  /**
+   * Updates the object list in place, reusing each row's button. Rebuilding the rows on every change
+   * would swallow a click that lands while a text field commits on blur.
+   */
   function renderEditorList(): void {
     const reachable = new Set(reachableOrder(setup.draft.clues));
-    $("studio-clues").replaceChildren(...setup.draft.clues.map((clue, index) => {
-      const item = make("li");
-      const button = make("button", "studio-clue");
-      button.type = "button";
-      button.dataset.clueId = clue.id;
-      button.setAttribute("aria-pressed", String(clue.id === setup.selected));
-      if (!reachable.has(clue.id)) button.dataset.blocked = "true";
-      const text = make("span", "studio-clue-text");
-      text.append(make("span", "studio-clue-title", clue.title.trim() || "Untitled clue"));
-      const meta = describeConditions(clue).join(" ");
-      if (meta || !reachable.has(clue.id)) {
-        text.append(make("span", "studio-clue-meta", !reachable.has(clue.id) ? "Unreachable. " + meta : meta));
+    const list = $("studio-clues");
+    const existing = new Map(
+      [...list.querySelectorAll<HTMLButtonElement>(".studio-clue")].map(button => [button.dataset.clueId!, button.closest("li")!])
+    );
+    const rows = setup.draft.clues.map((clue, index) => {
+      let item = existing.get(clue.id);
+      if (!item) {
+        item = make("li");
+        const button = make("button", "studio-clue");
+        button.type = "button";
+        button.dataset.clueId = clue.id;
+        button.addEventListener("click", () => selectEditor(clue.id, true));
+        item.append(button);
       }
-      button.append(make("span", "", positionLabel(index)), text);
-      button.addEventListener("click", () => selectEditor(clue.id, true));
-      item.append(button);
+      const button = item.firstElementChild as HTMLButtonElement;
+      button.setAttribute("aria-pressed", String(clue.id === setup.selected));
+      if (reachable.has(clue.id)) delete button.dataset.blocked;
+      else button.dataset.blocked = "true";
+      const title = clue.title.trim() || "Untitled object";
+      const described = describeConditions(clue).join(" ");
+      const meta = !reachable.has(clue.id) ? "Unreachable. " + described : described;
+      const signature = [positionLabel(index), title, meta].join("\u0000");
+      if (button.dataset.signature !== signature) {
+        button.dataset.signature = signature;
+        const text = make("span", "studio-clue-text");
+        text.append(make("span", "studio-clue-title", title));
+        if (meta) text.append(make("span", "studio-clue-meta", meta));
+        button.replaceChildren(make("span", "", positionLabel(index)), text);
+      }
       return item;
-    }));
+    });
+    const current = [...list.children];
+    if (current.length !== rows.length || rows.some((row, index) => current[index] !== row)) list.replaceChildren(...rows);
   }
 
   function selectOptions(select: HTMLSelectElement, items: [string, string][], value?: string): void {
@@ -303,33 +368,66 @@ export function createCreator(game: Game): { show(): void } {
     $<HTMLSelectElement>("interaction-required").value =
       itemOptions.find(([key]) => key.trim().toLowerCase() === required.toLowerCase())?.[0] ?? "";
     $<HTMLSelectElement>("interaction-type").value = settings.type;
-    $<HTMLSelectElement>("interaction-state").value = settings.initialState;
+    $<HTMLInputElement>("clue-hidden").checked = settings.initialState === "hidden";
     $<HTMLInputElement>("interaction-reward").value = settings.rewardItem;
   }
 
   function renderPropInspector(clue: Clue): void {
-    const fieldset = $("prop-inspector");
-    fieldset.hidden = !clue.prop;
+    const section = $("prop-inspector");
+    section.hidden = !clue.prop;
+    $("lens-row").hidden = !clue.prop;
+    $("test-animation").hidden = !clue.prop;
     if (!clue.prop) return;
     const scale = Math.round(clue.prop.scale * 100);
     $<HTMLInputElement>("prop-scale").value = String(scale);
     $("prop-scale-value").textContent = scale + "%";
     $<HTMLInputElement>("prop-rotation").value = String(Math.round(clue.prop.rotation));
     $("prop-rotation-value").textContent = Math.round(clue.prop.rotation) + "°";
+    const brightness = Math.round((clue.prop.brightness ?? 1) * 100);
+    $<HTMLInputElement>("prop-brightness").value = String(brightness);
+    $("prop-brightness-value").textContent = brightness + "%";
+    $<HTMLInputElement>("prop-shadow").checked = Boolean(clue.prop.shadow);
     $("prop-layer-value").textContent = String(clue.prop.layer + 1);
-    $<HTMLSelectElement>("prop-visibility").value = clue.prop.visibility;
+    $<HTMLInputElement>("prop-lens").checked = clue.prop.visibility === "lens";
+  }
+
+  const goalHints: Record<Goal["mode"], string> = {
+    unlock: "The mystery is solved when the player opens the final object. Lock it with an item so it takes a little searching.",
+    discover: "The mystery is solved when the player has found every object marked “Needed to finish”, or every object if none is marked.",
+    lock: "The player enters the numbers from the objects, in list order, into a combination lock."
+  };
+
+  function renderGoal(): void {
+    const goal = goalOf(setup.draft);
+    $<HTMLSelectElement>("goal-mode").value = goal.mode;
+    $("goal-target-row").hidden = goal.mode !== "unlock";
+    selectOptions($<HTMLSelectElement>("goal-target"), [
+      ["", "Choose an object"],
+      ...setup.draft.clues.map((clue): [string, string] => [clue.id, clue.title || "Untitled object"])
+    ], goal.mode === "unlock" ? goal.target : "");
+    $("goal-hint").textContent = goalHints[goal.mode];
   }
 
   function renderInspector(): void {
     const clue = activeClue();
+    const goal = goalOf(setup.draft);
     $("edit-details").setAttribute("aria-pressed", String(!clue));
     $("clue-inspector").hidden = !clue;
     $("details-inspector").hidden = Boolean(clue);
+    $("sheet-title").textContent = clue ? clue.title.trim() || "Untitled object" : "Title & ending";
     if (clue) {
+      $("inspector-title").textContent = clue.title.trim() || "Untitled object";
       $<HTMLInputElement>("clue-title").value = clue.title;
       $<HTMLTextAreaElement>("clue-text").value = clue.text;
       $<HTMLInputElement>("clue-digit").value = clue.digit;
-      $("digit-label").textContent = "Lock digit • position " + (setup.draft.clues.indexOf(clue) + 1);
+      const numbered = lockClues(setup.draft.clues);
+      $("digit-row").hidden = goal.mode !== "lock" && !clue.digit;
+      $("digit-label").textContent = clue.digit
+        ? "Number for the lock • position " + (numbered.indexOf(clue) + 1)
+        : "Number for the lock (optional)";
+      $<HTMLInputElement>("clue-final").checked = goal.mode === "unlock" && goal.target === clue.id;
+      $("required-row").hidden = goal.mode !== "discover";
+      $<HTMLInputElement>("clue-required").checked = goal.mode === "discover" && goal.required.includes(clue.id);
       $("object-flow").textContent = describeConditions(clue).join(" ") || "Ready from the start.";
       renderPropInspector(clue);
       renderInteractionInspector(clue);
@@ -338,6 +436,7 @@ export function createCreator(game: Game): { show(): void } {
     $<HTMLInputElement>("project-title").value = setup.draft.title;
     $<HTMLTextAreaElement>("project-description").value = setup.draft.opening;
     $<HTMLTextAreaElement>("project-reward").value = setup.draft.reward;
+    renderGoal();
   }
 
   function renderCreator(): void {
@@ -357,10 +456,20 @@ export function createCreator(game: Game): { show(): void } {
     updateDraftActions("");
   }
 
+  function openSheet(open: boolean): void {
+    $("creator").classList.toggle("is-sheet-open", open);
+    $("sheet-toggle").setAttribute("aria-expanded", String(open));
+    // Keep the scene in view above the sheet.
+    if (open && mobile.matches) {
+      editorFrame.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }
+
   function selectEditor(id: string | null, refocus = false): void {
     stopPlacing();
     setup.selected = id;
     renderCreator();
+    if (mobile.matches) openSheet(true);
     if (refocus) ($("studio-clues").querySelector('[data-clue-id="' + id + '"]') as HTMLElement | null)?.focus({ preventScroll: true });
   }
 
@@ -425,7 +534,7 @@ export function createCreator(game: Game): { show(): void } {
     setup.selected = clue.id;
     commit();
     renderCreator();
-    feedback(asset.name + " added." + (asset.lensOnly ? " It only shows under the Ghost Lens." : "") + " Drag it into place.");
+    feedback(asset.name + " added." + (asset.lensOnly ? " It only shows in the Ghost Lens light." : "") + " Drag it into place.");
   }
 
   // Placement of invisible hotspots (version 1 objects)
@@ -444,7 +553,7 @@ export function createCreator(game: Game): { show(): void } {
     setup.point = isPlaced(clue) ? { x: clue.x, y: clue.y } : { x: 0.5, y: 0.5 };
     editorFrame.classList.add("is-placing");
     $("place-clue").querySelector("span")!.textContent = "Cancel placement";
-    feedback("Click the photo to place the hotspot, or use arrows and Enter.");
+    feedback("Tap or click the photo to place the spot, or use the arrow keys and Enter.");
     drawPlacement();
     editorFrame.focus({ preventScroll: true });
   }
@@ -454,7 +563,7 @@ export function createCreator(game: Game): { show(): void } {
     setup.placing = false;
     editorFrame.classList.remove("is-placing");
     $("placement-cursor").hidden = true;
-    $("place-clue").querySelector("span")!.textContent = "Place hotspot";
+    $("place-clue").querySelector("span")!.textContent = "Move spot";
   }
 
   function placeClue(point: Point | null): void {
@@ -465,7 +574,7 @@ export function createCreator(game: Game): { show(): void } {
     stopPlacing();
     commit();
     refreshScene();
-    feedback("Hotspot placed. Move it any time or open Preview.");
+    feedback("Spot placed. Move it any time.");
   }
 
   // Direct manipulation of placed objects
@@ -669,6 +778,9 @@ export function createCreator(game: Game): { show(): void } {
       if (clue.interaction.after === removed.id) clue.interaction.after = "";
       if (clue.interaction.trigger === removed.id) clue.interaction.trigger = "";
     }
+    const goal = goalOf(setup.draft);
+    if (goal.mode === "unlock" && goal.target === removed.id) setup.draft.goal = { mode: "discover", required: [] };
+    if (goal.mode === "discover") setup.draft.goal = { mode: "discover", required: goal.required.filter(id => id !== removed.id) };
     commit();
     selectEditor(setup.draft.clues[Math.max(0, index - 1)]?.id || null);
     feedback(quote(removed.title) + " removed. Undo brings it back.");
@@ -679,7 +791,7 @@ export function createCreator(game: Game): { show(): void } {
     const clues = setup.draft.clues;
     if (clues.length >= MAX_CLUES) return;
     const id = newClueId();
-    clues.push({ id, x: null, y: null, title: "New object", text: "", digit: "0", interaction: interactionSettings() });
+    clues.push({ id, x: null, y: null, title: "Invisible spot", text: "", digit: "", interaction: interactionSettings() });
     commit();
     selectEditor(id);
     startPlacing();
@@ -717,15 +829,19 @@ export function createCreator(game: Game): { show(): void } {
       if (property === "digit") field.value = field.value.replace(/[^0-9]/g, "").slice(-1);
       record[property] = field.value;
       setup.changed = true;
+      if (property === "text" || property === "reward") setup.secretEdited = true;
       if (property === "title" && isClue) {
         const title = $("studio-clues").querySelector('[data-clue-id="' + record.id + '"] .studio-clue-title');
-        if (title) title.textContent = record.title.trim() || "Untitled clue";
+        if (title) title.textContent = record.title.trim() || "Untitled object";
       }
       updateDraftActions("");
     });
     field.addEventListener("change", () => {
       commit();
-      if (property === "title") renderEditorList();
+      if (property === "title" || property === "text" || property === "digit") {
+        renderEditorList();
+        if (isClue && activeClue()) renderInspector();
+      }
     });
   }
 
@@ -750,24 +866,118 @@ export function createCreator(game: Game): { show(): void } {
     clue.prop.rotation = clamp(Number(rotationField.value), -180, 180);
     updateProp(clue);
   });
-  for (const field of [scaleField, rotationField]) field.addEventListener("change", () => { commit(); refreshScene(); });
-  $<HTMLSelectElement>("prop-visibility").addEventListener("change", event => {
+  const brightnessField = $<HTMLInputElement>("prop-brightness");
+  brightnessField.addEventListener("input", () => {
     const clue = activeClue();
-    if (!clue?.prop) return;
-    clue.prop.visibility = (event.currentTarget as HTMLSelectElement).value === "lens" ? "lens" : "always";
+    if (!clue || !hasProp(clue)) return;
+    clue.prop.brightness = clamp(Number(brightnessField.value) / 100, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
+    updateProp(clue);
+  });
+  for (const field of [scaleField, rotationField, brightnessField]) field.addEventListener("change", () => { commit(); refreshScene(); });
+
+  /** A checkbox that edits the selected object, then records one undo step. */
+  function bindCheck(id: string, apply: (clue: Clue, checked: boolean) => void): void {
+    const box = $<HTMLInputElement>(id);
+    box.addEventListener("change", () => {
+      const clue = activeClue();
+      if (!clue) return;
+      apply(clue, box.checked);
+      commit();
+      refreshScene();
+      renderInspector();
+    });
+  }
+  bindCheck("prop-lens", (clue, checked) => { if (clue.prop) clue.prop.visibility = checked ? "lens" : "always"; });
+  bindCheck("prop-shadow", (clue, checked) => { if (clue.prop) clue.prop.shadow = checked; });
+  bindCheck("clue-hidden", (clue, checked) => {
+    clue.interaction.initialState = checked ? "hidden" : clue.interaction.requiredItem.trim() || clue.interaction.after ? "locked" : "ready";
+  });
+  bindCheck("clue-final", (clue, checked) => {
+    const goal = goalOf(setup.draft);
+    if (checked) {
+      setup.draft.goal = { mode: "unlock", target: clue.id };
+      feedback("Opening " + quote(clue.title) + " now solves the mystery.");
+    } else if (goal.mode === "unlock" && goal.target === clue.id) {
+      setup.draft.goal = { mode: "discover", required: [] };
+      feedback("The mystery is now solved by finding every object.");
+    }
+  });
+  bindCheck("clue-required", (clue, checked) => {
+    const goal = goalOf(setup.draft);
+    if (goal.mode !== "discover") return;
+    const required = new Set(goal.required);
+    if (checked) required.add(clue.id);
+    else required.delete(clue.id);
+    setup.draft.goal = { mode: "discover", required: setup.draft.clues.map(item => item.id).filter(id => required.has(id)) };
+  });
+
+  function setGoal(goal: Goal): void {
+    setup.draft.goal = goal.mode === "lock" ? undefined : goal;
     commit();
     refreshScene();
+    renderInspector();
+  }
+  $<HTMLSelectElement>("goal-mode").addEventListener("change", event => {
+    const mode = (event.currentTarget as HTMLSelectElement).value as Goal["mode"];
+    const current = goalOf(setup.draft);
+    if (mode === "unlock") {
+      const target = current.mode === "unlock" ? current.target : secretObject()?.id ?? "";
+      setGoal({ mode: "unlock", target });
+    } else if (mode === "discover") {
+      setGoal({ mode: "discover", required: [] });
+    } else {
+      setGoal({ mode: "lock" });
+      if (!lockClues(setup.draft.clues).length) feedback("Give the objects numbers under “What it does” to build the lock.");
+    }
+  });
+  $<HTMLSelectElement>("goal-target").addEventListener("change", event => {
+    setGoal({ mode: "unlock", target: (event.currentTarget as HTMLSelectElement).value });
+  });
+
+  // Plays the selected object's animation on the canvas, then puts it back.
+  $("test-animation").addEventListener("click", () => {
+    const clue = activeClue();
+    if (!clue || !hasProp(clue)) return;
+    const node = propNode(clue.id);
+    const asset = libraryAsset(clue.prop.asset);
+    if (!node || !asset) return;
+    playProp(node, asset, clue.interaction.animation === "none" ? "asset" : clue.interaction.animation);
+    if (clue.interaction.type === "collect") node.classList.add("is-collected");
+    feedback("Playing the animation the player will see.");
+    setTimeout(() => renderEditorPins(), 1700);
+  });
+
+  $("sheet-toggle").addEventListener("click", () => openSheet(!$("creator").classList.contains("is-sheet-open")));
+
+  $("guide-steps").addEventListener("click", event => {
+    const action = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-guide]")?.dataset.guide;
+    if (!action) return;
+    if (action === "template") loadTemplate(TEMPLATE_SHOWCASE);
+    if (action === "photo") $("photo-input").click();
+    if (action === "secret") {
+      const target = secretObject();
+      selectEditor(target?.id ?? null);
+      const field = target ? $<HTMLTextAreaElement>("clue-text") : $<HTMLTextAreaElement>("project-reward");
+      ($("section-does") as HTMLDetailsElement).open = true;
+      field.focus();
+      field.select();
+      feedback("Write the message the player finds. The final letter is under “Title, ending & final letter”.");
+    }
+    if (action === "preview") $("preview-experience").click();
+    if (action === "export") $("export-experience").click();
+    if (action === "share") $("share-experience").click();
   });
 
   selectOptions(
     $<HTMLSelectElement>("interaction-type"),
     Object.entries(interactionTypes).map(([key, value]): [string, string] => [key, value.label])
   );
-  const interactionFields: Record<keyof Interaction, string> = {
-    type: "interaction-type", animation: "interaction-animation", initialState: "interaction-state",
+  const interactionFields: Partial<Record<keyof Interaction, string>> = {
+    type: "interaction-type", animation: "interaction-animation",
     after: "interaction-after", requiredItem: "interaction-required", rewardItem: "interaction-reward", trigger: "interaction-trigger"
   };
   for (const [property, id] of Object.entries(interactionFields) as [keyof Interaction, string][]) {
+    // "Kind of object" and animation are advanced settings; conditions keep the start state consistent.
     const field = $<HTMLInputElement | HTMLSelectElement>(id);
     field.addEventListener("input", () => {
       const clue = activeClue();
@@ -786,9 +996,10 @@ export function createCreator(game: Game): { show(): void } {
     if (property === "rewardItem") field.addEventListener("change", () => { commit(); refreshScene(); });
   }
 
-  /** Keeps the initial state consistent with the condition the creator just chose. */
+  /** Keeps the start state consistent with the condition the creator just chose. */
   function applyConditionDefaults(clue: Clue, property: keyof Interaction): void {
     const i = clue.interaction;
+    if (property === "type" && i.type === "collect" && !i.rewardItem.trim()) i.rewardItem = clue.title.trim();
     if ((property === "requiredItem" || property === "after") && i.initialState === "ready" && (i.requiredItem.trim() || i.after)) {
       i.initialState = "locked";
       feedback(quote(clue.title) + " is now locked until its condition is met.");
@@ -808,11 +1019,16 @@ export function createCreator(game: Game): { show(): void } {
   // Templates
 
   selectOptions($<HTMLSelectElement>("scene-template"), templateOptions());
-  $("load-template").addEventListener("click", () => {
-    const value = $<HTMLSelectElement>("scene-template").value;
+  $("load-template").addEventListener("click", () => loadTemplate($<HTMLSelectElement>("scene-template").value));
+
+  function loadTemplate(value: string): void {
     stopPlacing();
     commit();
-    if (value === TEMPLATE_BLANK) {
+    if (value === TEMPLATE_SHOWCASE) {
+      setup.draft = showcaseTemplate();
+      setup.selected = "gift-chest";
+      feedback("Ready-made mystery loaded. Write your secret in the chest, then press Play preview.");
+    } else if (value === TEMPLATE_BLANK) {
       setup.draft = blankTemplate(setup.draft.image);
       setup.selected = null;
       feedback("Blank mystery ready. Drag objects from the library onto the photo.");
@@ -821,12 +1037,12 @@ export function createCreator(game: Game): { show(): void } {
       if (!chapter) return;
       setup.draft = chapterTemplate(chapter);
       setup.selected = setup.draft.clues[0].id;
-      feedback("Chapter template loaded. Edit anything; Preview plays its original animations.");
+      feedback("Chapter loaded. Edit anything; Play preview uses its original animations.");
     }
     setup.sceneChosen = true;
     commit();
     renderCreator();
-  });
+  }
 
   for (const button of document.querySelectorAll("[data-create]")) button.addEventListener("click", showCreator);
   $("back-to-editor").addEventListener("click", showCreator);
@@ -869,7 +1085,7 @@ export function createCreator(game: Game): { show(): void } {
       renderCreator();
       feedback(sample
         ? "Your photo is ready. Drag objects from the library onto it."
-        : "New photo loaded. Objects kept their places; place any hotspots again.");
+        : "New photo loaded. Objects kept their places; place any invisible spots again.");
     } catch (error) {
       game.toast(error instanceof Error ? error.message : "Could not load the photo.");
     }
@@ -896,6 +1112,18 @@ export function createCreator(game: Game): { show(): void } {
       updateDraftActions("Mystery exported. Open the file from the LOCKBOX home screen to play.");
     } catch (error) {
       updateDraftActions(error instanceof Error ? error.message : "Could not export this mystery.");
+    }
+  });
+
+  $("share-experience").addEventListener("click", async () => {
+    if (draftProblem(setup.draft)) return;
+    try {
+      if (await shareExperience(setup.draft)) {
+        setup.exported = true;
+        updateDraftActions("Shared. The receiver opens the file on the LOCKBOX home screen.");
+      }
+    } catch (error) {
+      updateDraftActions(error instanceof Error ? error.message : "Could not share this mystery.");
     }
   });
 

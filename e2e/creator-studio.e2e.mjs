@@ -1,5 +1,6 @@
-// Acceptance: a new creator uploads a photo, places an animated box, adds a hidden key, connects the key
-// to the box, writes a secret message, previews, exports, imports again and completes the mystery.
+// Acceptance (P1, combination-lock path): a creator uploads a photo, starts a blank mystery, places an animated
+// box, adds a hidden key, connects the key to the box, writes a secret message, chooses the combination lock,
+// previews, exports, imports again and completes the mystery.
 import fs from "node:fs";
 import path from "node:path";
 import { check, download, start, text, wait } from "./harness.mjs";
@@ -28,7 +29,9 @@ async function propCenter(page, title) {
 async function selectObject(page, title) {
   const id = await page.evaluate(name =>
     [...document.querySelectorAll(".studio-clue")].find(node => node.querySelector(".studio-clue-title").textContent === name)?.dataset.clueId, title);
-  await page.click('.studio-clue[data-clue-id="' + id + '"]');
+  const selector = '.studio-clue[data-clue-id="' + id + '"]';
+  await page.$eval(selector, node => node.scrollIntoView({ block: "center" }));
+  await page.click(selector);
   return id;
 }
 
@@ -104,7 +107,14 @@ export async function run() {
     await (await page.$("#photo-input")).uploadFile(photo);
     await page.waitForFunction(() => document.getElementById("editor-photo").src.startsWith("data:image/"), { timeout: 8000 });
     await wait(400);
-    check((await page.$$(".studio-clue")).length === 0, "uploading a photo starts a blank mystery");
+    check((await page.$$(".studio-clue")).length === 3, "the ready-made objects move onto the uploaded photo");
+    await page.select("#scene-template", "blank");
+    await page.click("#load-template");
+    await wait(200);
+    check((await page.$$(".studio-clue")).length === 0, "Start over with a blank mystery keeps the photo");
+    check(await page.$eval("#editor-photo", node => node.src.startsWith("data:image/")), "the uploaded photo stays on the canvas");
+    await page.click("#edit-details");
+    await page.select("#goal-mode", "lock");
     const size = await page.$eval("#editor-photo", node => [node.naturalWidth, node.naturalHeight]);
     check(size[0] === 1920 && size[1] === 1280, "the photo is resized to 1920 px on the long edge (" + size.join("×") + ")");
 
@@ -133,7 +143,7 @@ export async function run() {
     await wait(200);
     const moved = await propCenter(page, "Brass key");
     check(Math.abs(moved.x - target.x) < 3 && Math.abs(moved.y - target.y) < 3, "the key is dragged into place");
-    check((await page.$eval("#prop-visibility", node => node.value)) === "lens", "the key is hidden in the dark by default");
+    check(await page.$eval("#prop-lens", node => node.checked), "the key is hidden in the dark by default");
 
     // Resize the key with its corner handle.
     const before = await page.$eval('.scene-prop.is-selected', node => node.getBoundingClientRect().width);
@@ -168,7 +178,7 @@ export async function run() {
     check(unlockOptions.includes("Brass key"), "the box can be unlocked with the item the key gives");
     await choose(page, "#interaction-required", "Brass key");
     await wait(100);
-    check((await page.$eval("#interaction-state", node => node.value)) === "locked", "choosing the key locks the box automatically");
+    check((await text(page, "#object-flow")).includes("Locked until the player carries “Brass key”"), "choosing the key locks the box automatically");
     check((await page.$$(".editor-link-item")).length === 1, "a link is drawn from the key to the box");
     await setField(page, "#clue-title", "The old chest");
     await setField(page, "#clue-text", SECRET);
@@ -214,7 +224,7 @@ export async function run() {
     check(path.basename(file) === "sam-s-birthday-box.lockbox", "exported " + path.basename(file) + " (" + Math.round(fs.statSync(file).size / 1024) + " KB)");
     check(saved.version === 2 && saved.clues.every(clue => clue.prop), "the file uses schema version 2 with placed objects");
     const guideDone = await page.$$eval("#guide-steps li.is-done", nodes => nodes.length);
-    check(guideDone === 6, "all six guide steps are ticked");
+    check(guideDone === 4, "all four guide steps are ticked");
 
     await page.reload({ waitUntil: "networkidle0" });
     await (await page.$("#experience-input")).uploadFile(file);

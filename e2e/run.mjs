@@ -1,5 +1,5 @@
 // Runs every end-to-end suite in order: node e2e/run.mjs [suite...]
-const all = ["story", "creator-studio", "mobile"];
+const all = ["story", "template", "creator-studio", "mobile"];
 const selected = process.argv.slice(2).length ? process.argv.slice(2) : all;
 let failed = 0;
 for (const name of selected) {

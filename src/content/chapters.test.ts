@@ -45,3 +45,19 @@ describe("studio templates", () => {
     expect(object.prop!.visibility).toBe(asset.lensOnly ? "lens" : "always");
   });
 });
+
+describe("ready-made template", () => {
+  it("is valid, needs no numbers and is solved in the intended order", async () => {
+    const { showcaseTemplate } = await import("./templates");
+    const { reachableOrder } = await import("../domain/interactions");
+    const { goalOf } = await import("../domain/goal");
+    const template = showcaseTemplate();
+    expect(draftProblem(template)).toBe("");
+    expect(template.clues.every(clue => clue.digit === "")).toBe(true);
+    expect(goalOf(template)).toEqual({ mode: "unlock", target: "gift-chest" });
+    expect(reachableOrder(template.clues)).toEqual(["gift-notebook", "gift-key", "gift-chest"]);
+    expect(template.clues.every(clue => clue.prop?.shadow)).toBe(true);
+    const portable = { ...template, image: "data:image/webp;base64,UklGRg==" };
+    expect(parseExperience(JSON.parse(serializeExperience(portable)))).toEqual(portable);
+  });
+});
